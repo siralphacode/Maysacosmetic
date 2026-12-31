@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "allowJs": false,
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true
+  },
+  "include": [
+    "*.tsx",
+    "*.ts",
+    "lib/**/*.ts",
+    "pages/**/*.tsx",
+    "components/**/*.tsx",
+    "worker/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "legacy",
+    "laravel",
+    "laravel-api",
+    "laravel-backend"
+  ]
+}

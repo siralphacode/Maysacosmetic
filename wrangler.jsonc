@@ -1,0 +1,63 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maysacosmetic",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none",
+    "html_handling": "none"
+  },
+  "routes": [
+    {
+      "pattern": "maysacosmetic.uk",
+      "custom_domain": true
+    },
+    {
+      "pattern": "auth.maysacosmetic.uk",
+      "custom_domain": true
+    },
+    {
+      "pattern": "ad.maysacosmetic.uk",
+      "custom_domain": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "maysacosmetic-db",
+      "database_id": "1e1ce9c4-0526-46f0-b1cf-ce66252b1cd8",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "maysacosmetic-media"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "production",
+    "STOREFRONT_ORIGIN": "https://maysacosmetic.uk",
+    "AUTH_ORIGIN": "https://auth.maysacosmetic.uk",
+    "ADMIN_ORIGIN": "https://ad.maysacosmetic.uk",
+    "PAYPAL_ENV": "sandbox"
+  },
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    }
+  },
+  "account_id": "fbb22425b2bce4305011b3cf31daf111"
+}

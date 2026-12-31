@@ -1,0 +1,975 @@
+{
+  "preparedAt": "2026-12-31T12:06:44.141Z",
+  "repository": "siralphacode/Maysacosmetic",
+  "branch": "main",
+  "pushPerformed": false,
+  "expectedRemoteParent": "be6cd221bb68f0d3d88e086879af37875d69484a",
+  "files": [
+    {
+      "path": ".dev.vars.example",
+      "bytes": 349,
+      "sha256": "891d20f3afdda541f9ff0f4064a1e04aa7806ce6dd7cfdbc5609389b281a52d4"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 162,
+      "sha256": "a0e0015cf2bbf842c2c73ba8e5ec9fef2352dbd57decd5192bb44c23ce791442"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 493,
+      "sha256": "5f173e72eaa91fdb99b9d1117c3ae3faf288c8f0d53e19f25661aba5420cfb7b"
+    },
+    {
+      "path": "AUDIT_REPORT.md",
+      "bytes": 13338,
+      "sha256": "b830559d44cb2aeda6e41720dac7fc91da069ebee16ce52e486b5b04dce848eb"
+    },
+    {
+      "path": "App.tsx",
+      "bytes": 49051,
+      "sha256": "b0634b6fb4663a238feb0fea7a6f881eb8a5c2ff0f5cb6b7b120937d7788682a"
+    },
+    {
+      "path": "CATALOG_VERIFICATION.csv",
+      "bytes": 4137,
+      "sha256": "7e6153957233efb88b4ff5900bedfdbfb9b639a58d25ad7345ae1e33f59b2f11"
+    },
+    {
+      "path": "DATABASE_TABLES.md",
+      "bytes": 2876,
+      "sha256": "70c01b8d52b17a16589cc4bd7a40e0116b62becbcf932c64665c6f5d24bda78f"
+    },
+    {
+      "path": "DEPLOYMENT.md",
+      "bytes": 4508,
+      "sha256": "8b08ae30ff30003fc745b43fb1fcad92e1681e51ffd795ef941f442bfe3d8cc2"
+    },
+    {
+      "path": "FINAL_VERIFICATION_REPORT.md",
+      "bytes": 14482,
+      "sha256": "01d6157e8e3986bdd001841c6d3459e2f93d19b8084f0b6ca5389664181e8d26"
+    },
+    {
+      "path": "IMPLEMENTATION_REPORT.md",
+      "bytes": 2913,
+      "sha256": "317d9b1d1f7b6c2ac6d1ecb2e6d3dc236269346d79e554bff5241cf50082e7a4"
+    },
+    {
+      "path": "LOGO.png",
+      "bytes": 562825,
+      "sha256": "0a2b9c1a5e9448f1fbe3b7506b6680268dbe4d932fd2a38e26c0f6bb29f15f39"
+    },
+    {
+      "path": "PRODUCTION_LAUNCH_REPORT.md",
+      "bytes": 9163,
+      "sha256": "3f3b2a774da92349e654f93d5cf868d53af92b6fba35970d27eede3e110b7bac"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1783,
+      "sha256": "f053ccd7eb4222467561213177ed9cecc8b9226ad96b61620ed0b3de70eae672"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1721,
+      "sha256": "bab77c46e46ee25aca03f02673eb765e24f93364030d68f11a2816b3a9c8e275"
+    },
+    {
+      "path": "SHIPPING_INTEGRATIONS.md",
+      "bytes": 2787,
+      "sha256": "d42ac3ca1558efb100d6b357874495bcd1f605b1d44185ccb63847171347c086"
+    },
+    {
+      "path": "TESTING.md",
+      "bytes": 1619,
+      "sha256": "c6646b874c0f99b417aef4bd176b66b8c1b94452f7507fc82a28a60920e768ca"
+    },
+    {
+      "path": "components/AccountTools.tsx",
+      "bytes": 10861,
+      "sha256": "5fe3ebcf10ab6fb49363ebb68603f5769b927fbadbbe434210d85948792d7c2e"
+    },
+    {
+      "path": "components/AdminShared.tsx",
+      "bytes": 7952,
+      "sha256": "59ae2ad4ecb35118a28c8b16e5148ba5030d2332505eacc8d34e3eb1e95c66b7"
+    },
+    {
+      "path": "components/AdminTools.tsx",
+      "bytes": 19456,
+      "sha256": "f4e6449920e4fd02a20cb363a14837787fff352b0cfa378e1bb2ef30495373a2"
+    },
+    {
+      "path": "components/ManagedContent.tsx",
+      "bytes": 2473,
+      "sha256": "c8a146f6f76d4abcbc2994e3eb01398e19a7453e5cd48a65e4dc6adedeebf50c"
+    },
+    {
+      "path": "components/ProductCommunity.tsx",
+      "bytes": 2961,
+      "sha256": "1f67beafe5349105adc97ef842717a41e118996e43e13ada98c8d012b5fbe4b9"
+    },
+    {
+      "path": "components/PwaInstall.tsx",
+      "bytes": 3064,
+      "sha256": "f95601437661b66fb2bdd777834e7c3affc3b92d88bd6a7ba8a68b6d2db880ec"
+    },
+    {
+      "path": "components/Turnstile.tsx",
+      "bytes": 2371,
+      "sha256": "3828aa02aee3d9d6bcae432f11fd9890382e945fcbb4daca4aec86e60ad49b0a"
+    },
+    {
+      "path": "data/catalog.json",
+      "bytes": 25898,
+      "sha256": "0d4cb36b3ae86279b4f29c699814bdf4920832c3671a7db2fc13f70553670fcd"
+    },
+    {
+      "path": "data/media-manifest.json",
+      "bytes": 9301,
+      "sha256": "e4734743a3ed0c30dda502d6c984d4c6c1d9a3af36ad0c521906b49bb7541fc0"
+    },
+    {
+      "path": "index.css",
+      "bytes": 2390,
+      "sha256": "946287aae7adbe3bbb2f08e9935b62c68fe4d831b408f4440f2cf7924a148108"
+    },
+    {
+      "path": "index.html",
+      "bytes": 8134,
+      "sha256": "f79a9c8e4f0fb635d369a8eda2d38adfc6f51d10f03b274cf11444e89376c7f8"
+    },
+    {
+      "path": "index.tsx",
+      "bytes": 373,
+      "sha256": "aa82971bb598ea5420a9f2becdaf22f1b83a06074a80f7ec161874d2cd93480d"
+    },
+    {
+      "path": "lib/adminApi.ts",
+      "bytes": 890,
+      "sha256": "90728d94d617d0f26ab1fd66c439bd088a4164d20313f15e4b1610475c16b835"
+    },
+    {
+      "path": "lib/api.ts",
+      "bytes": 1695,
+      "sha256": "527ce21a230887750821c1644b6e812329eaa1e2f1f8e818020331e928d5285e"
+    },
+    {
+      "path": "lib/auditLog.ts",
+      "bytes": 414,
+      "sha256": "b17dc975ca57b20b3888a0e2e2421fc1f64e2c132b8ef63fa7a006dd3929a43c"
+    },
+    {
+      "path": "lib/checkoutDraft.ts",
+      "bytes": 963,
+      "sha256": "ad1134e61f7bd355b80cc9149627c163a58ec10310bbe7c366f06b4db8c19474"
+    },
+    {
+      "path": "lib/emailService.ts",
+      "bytes": 548,
+      "sha256": "1f07ee87a537f013208cbae1af6053a24ff86af8726efdf955db5d76c8058a9c"
+    },
+    {
+      "path": "lib/liveChatStore.ts",
+      "bytes": 2024,
+      "sha256": "8685e2f42311bbd881c652a9fd2dba84ba5fed3d11c31abf0084955efe9410f1"
+    },
+    {
+      "path": "lib/maysaStore.ts",
+      "bytes": 6689,
+      "sha256": "1875a409573560ebafaff08a3d5403784eae7861fb4e61ec8310423829b20094"
+    },
+    {
+      "path": "lib/newsCommentStore.ts",
+      "bytes": 1288,
+      "sha256": "3b2dfd179db9eb15164ec2d080350fd5bf7d73c9000c8daf940baa765ddfa8a7"
+    },
+    {
+      "path": "migrations/0001_commerce.sql",
+      "bytes": 20005,
+      "sha256": "f19d3e7eb2892c587c19dc6759a54b0fba9c65e3915a88cb12a9c86366cdbe0e"
+    },
+    {
+      "path": "migrations/0002_business.sql",
+      "bytes": 3034,
+      "sha256": "b56f9a08fac6f1c5bc39595dbde6e709db44e2c95ab6ccea9f71b23697e76b60"
+    },
+    {
+      "path": "migrations/0003_financial_guards.sql",
+      "bytes": 959,
+      "sha256": "f09fe47de3d62599d08c08a9cdc7bb9824c2576fd5d70fb483ff76c3635b3529"
+    },
+    {
+      "path": "migrations/0004_integrations.sql",
+      "bytes": 838,
+      "sha256": "722994c5ba662f5319875dc85c87b10952f689c2bd5c01c7e3f099c1ec980a70"
+    },
+    {
+      "path": "migrations/0005_media_aliases.sql",
+      "bytes": 311,
+      "sha256": "8daa3b6612d0a453494d8af35989fc57133aaf089ebbb24e5b42b6e186cfa301"
+    },
+    {
+      "path": "migrations/0006_fulfillment_plans.sql",
+      "bytes": 461,
+      "sha256": "435e4bd5ce02096cba1b23f0604cce094a391c1cddd2f7c0a9203c57720a5abb"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 168035,
+      "sha256": "6ea3e37d8249ed050b025ee100951af11b7cc85b39ad4a78557fe709d2c2a7e7"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1642,
+      "sha256": "a0dcd2fe60e826b6828775ba21ded978f348cd6fbaec8b1a3654c363dd8d0df2"
+    },
+    {
+      "path": "pages/About.tsx",
+      "bytes": 26458,
+      "sha256": "206f09a0afcaef4a56df3f4d7bbd0ebf75114118125c9d1ad722f2acce0220bc"
+    },
+    {
+      "path": "pages/AdminDashboard.tsx",
+      "bytes": 53627,
+      "sha256": "6c6ecbc2310c200f5783c8a4578b13ed30a9dc2bc45e5becc61d213cabc604fa"
+    },
+    {
+      "path": "pages/AffiliatePortal.tsx",
+      "bytes": 5023,
+      "sha256": "c2762dfc9a4e26f351d2b5068d61b6183b5ac53dcbf6a436383a1c417a02d0a1"
+    },
+    {
+      "path": "pages/Checkout.tsx",
+      "bytes": 21801,
+      "sha256": "8855c7471a69877709973ce9e8ff5ee4c850468792b86e8b759e531b6f99e794"
+    },
+    {
+      "path": "pages/Landing.tsx",
+      "bytes": 14541,
+      "sha256": "529d7a5f2ce885afdaff68dcc7cd85764619bd46792f73041e6238c76ee631e2"
+    },
+    {
+      "path": "pages/News.tsx",
+      "bytes": 62305,
+      "sha256": "c3b804a930d92faa7d8964db7b7caf1272d6ffeb7a570597de5eb8bbb03072dd"
+    },
+    {
+      "path": "pages/Policies.tsx",
+      "bytes": 31341,
+      "sha256": "e32c4dc5e0edd8e34522285df8120430a33bc9af813cfd705bdb26814c3bc488"
+    },
+    {
+      "path": "pages/SeoGuide.tsx",
+      "bytes": 18666,
+      "sha256": "75a11cc6525834630ca3ecaf3e741d1b5d6e6dba2abbcd17b74b4eeefd0a397b"
+    },
+    {
+      "path": "pages/Shop.tsx",
+      "bytes": 70068,
+      "sha256": "dfc6c53af16e2f035acd48b1c3ca639dc164faf06e009f2d286ac4edccf06ce9"
+    },
+    {
+      "path": "pages/SummerOffer.tsx",
+      "bytes": 6443,
+      "sha256": "a19ec65d376efff75723ba58ed4f3e428bc535b44c86c2926781f808c2344c45"
+    },
+    {
+      "path": "pages/UserPortal.tsx",
+      "bytes": 76287,
+      "sha256": "71ca122defff19e1dff3e3c9fb3f72bbf6b4a2e6c275141bdf783a6dac17253e"
+    },
+    {
+      "path": "paypal-button.png",
+      "bytes": 33053,
+      "sha256": "f7445d24a02dec33021a4d75f3d6f5966b13d4201b217a0e4a75ff82b6bc26bf"
+    },
+    {
+      "path": "postcss.config.js",
+      "bytes": 81,
+      "sha256": "e32657baf631d7c5f4dc67b4b2ee0ec8e7d5b3c41860e09cddce7c0377cd80bc"
+    },
+    {
+      "path": "public/LOGO.png",
+      "bytes": 562825,
+      "sha256": "0a2b9c1a5e9448f1fbe3b7506b6680268dbe4d932fd2a38e26c0f6bb29f15f39"
+    },
+    {
+      "path": "public/assets/maysa-og.jpg",
+      "bytes": 165899,
+      "sha256": "6f54d2bd34b48d1c75ec8f2ed8cedf996344f9146ad58f46038e5e00940a189e"
+    },
+    {
+      "path": "public/assets/maysa-summer-clear-bag-beach.png",
+      "bytes": 2222528,
+      "sha256": "0ebfd77e0d1fa32c08be4d5fa0f324b01efe009b4adcf3ae549cab48dfc1618b"
+    },
+    {
+      "path": "public/assets/maysa-summer-clear-bag-interior.png",
+      "bytes": 2809611,
+      "sha256": "ec67e9f855ec6c7a8cada0cfe298def3e8880380e707c6c8ebe0a5a205838276"
+    },
+    {
+      "path": "public/assets/maysa-summer-clear-bag-main.png",
+      "bytes": 2307655,
+      "sha256": "16beb8adc898b780a8a7b1889331ca951be1fb209dd7cf52e5ebed8df7a6a8ce"
+    },
+    {
+      "path": "public/assets/maysa-summer-clear-bag-zipper.png",
+      "bytes": 2122886,
+      "sha256": "03acc3babbd58a0d5cb96e8a1ac5b8ee2765fae03ce9eaed0c7077253bac445c"
+    },
+    {
+      "path": "public/assets/maysa-summer-pool-campaign.png",
+      "bytes": 2112035,
+      "sha256": "14e590b1c4c5e437014404cb1d05a2fa794266fe1c6cfe42a8effded6c3178b8"
+    },
+    {
+      "path": "public/assets/news/maysa-news-bathroom-storage.png",
+      "bytes": 1643095,
+      "sha256": "f385adc2e902366c82b7c309a348951e6fce09c62508fc0e933b52b867e743f7"
+    },
+    {
+      "path": "public/assets/news/maysa-news-compartment-vanity.png",
+      "bytes": 2013078,
+      "sha256": "a3484e572de5ac1709839a9d72cca40faa9f2d548ecd597fb122b42e08991d1e"
+    },
+    {
+      "path": "public/assets/news/maysa-news-corner-zipper.png",
+      "bytes": 2248694,
+      "sha256": "22a70deec61f40d990126cf81d93b52cc379e277f63fb4ad4489c870565990dc"
+    },
+    {
+      "path": "public/assets/news/maysa-news-gift-set.png",
+      "bytes": 1910529,
+      "sha256": "247778e0484a83836efccd927130a42e8b7dc399809261ec6dcf3a3a37a34c1f"
+    },
+    {
+      "path": "public/assets/news/maysa-news-handbag-essentials.png",
+      "bytes": 2067088,
+      "sha256": "6bd5d0a86ac7d7ef079e33fe2fd1d0c1fab5b8e55e2353155b5b839fefc9d45a"
+    },
+    {
+      "path": "public/assets/news/maysa-news-hotel-mirror-case.png",
+      "bytes": 1824976,
+      "sha256": "fa94a4acad1015c148df5f876ba67afb991e82ba9362b054c6a5d91fc865d024"
+    },
+    {
+      "path": "public/assets/news/maysa-news-mirror-case.png",
+      "bytes": 1895701,
+      "sha256": "f49aca0d56fa3f0581849ca2a3df2277956139f496ae702a7a9950287153f207"
+    },
+    {
+      "path": "public/assets/news/maysa-news-packaging.png",
+      "bytes": 1813395,
+      "sha256": "e454346061c950c94fdfd46bfadde130e422bd64ea57800be9a79be932c51d91"
+    },
+    {
+      "path": "public/assets/news/maysa-news-product-comparison.png",
+      "bytes": 2012636,
+      "sha256": "ea60f055e8fcac2fb9463fabdce77e7045ce8886a669ef6715a52fd532379b2a"
+    },
+    {
+      "path": "public/assets/news/maysa-news-seasonal-edit.png",
+      "bytes": 1891686,
+      "sha256": "44129eecd721c8fc599a0f9d358a59b1fa286fd0285b73417b625984964a2d7b"
+    },
+    {
+      "path": "public/assets/news/maysa-news-small-pouch.png",
+      "bytes": 1556111,
+      "sha256": "2dad62ff849f8b6de37a49850fd2d72f7f7fa702d730c62c55b3397732c39100"
+    },
+    {
+      "path": "public/assets/news/maysa-news-uk-delivery.png",
+      "bytes": 1782200,
+      "sha256": "a744a5d741e1c58e317a6c33b993aac9d709eac5bbeab1534fe86f00678b624d"
+    },
+    {
+      "path": "public/assets/news/maysa-news-vanity-case.png",
+      "bytes": 2150295,
+      "sha256": "bdb16a08099d379c23132aea7d502ea2d826031082e4f8fc895328063e4d1f09"
+    },
+    {
+      "path": "public/assets/news/maysa-news-velvet-care.png",
+      "bytes": 1851636,
+      "sha256": "523bc0145322d135e1a6f02adbd580ea9c87a61188bd6197bba32eba3196c57e"
+    },
+    {
+      "path": "public/assets/news/maysa-news-velvet-pouch.png",
+      "bytes": 1770077,
+      "sha256": "811ddc6a1113b71cf2c0ac45bc8b95bb3dc495b22027a727fb61c4ccc7c9540d"
+    },
+    {
+      "path": "public/assets/news/maysa-news-zipper-detail.png",
+      "bytes": 2278452,
+      "sha256": "d8374fc3345061d414250632cbe9b5743ac4a352e466bd1329309e48e3fbb9bb"
+    },
+    {
+      "path": "public/assets/originals/049844b7167754f8c78d9cd75ce1d26280d7f93a8150435ed37531f4ad57c06a.png",
+      "bytes": 1258318,
+      "sha256": "049844b7167754f8c78d9cd75ce1d26280d7f93a8150435ed37531f4ad57c06a"
+    },
+    {
+      "path": "public/assets/originals/0617a2a6b287a8b3ded0c11a562a8f39b687635b4e71ba1d9cd4d4c8e4fed2c4.png",
+      "bytes": 1242862,
+      "sha256": "0617a2a6b287a8b3ded0c11a562a8f39b687635b4e71ba1d9cd4d4c8e4fed2c4"
+    },
+    {
+      "path": "public/assets/originals/06f6f796c32a66220a26ad5b0e84721682892ed37ca25fbc1c7a4b66db80df83.png",
+      "bytes": 1392810,
+      "sha256": "06f6f796c32a66220a26ad5b0e84721682892ed37ca25fbc1c7a4b66db80df83"
+    },
+    {
+      "path": "public/assets/originals/12aaf02888d9e111fecc63626a831c830bc7b1e6d411e9f707648c831c0be1d4.png",
+      "bytes": 1161450,
+      "sha256": "12aaf02888d9e111fecc63626a831c830bc7b1e6d411e9f707648c831c0be1d4"
+    },
+    {
+      "path": "public/assets/originals/2c37db757ff8a0abfdedbe8544336762259de0a6ffeb1212b6c333b03023c94e.jpg",
+      "bytes": 145050,
+      "sha256": "2c37db757ff8a0abfdedbe8544336762259de0a6ffeb1212b6c333b03023c94e"
+    },
+    {
+      "path": "public/assets/originals/33112d2cb729037e5ff738407a98d25c0e5add3352da3aa07acb40aaed2307a3.jpg",
+      "bytes": 157583,
+      "sha256": "33112d2cb729037e5ff738407a98d25c0e5add3352da3aa07acb40aaed2307a3"
+    },
+    {
+      "path": "public/assets/originals/33e3ff56c7d478b8e9a2c3955efd6295c7cb307a10890b7854b360f4822765a8.jpg",
+      "bytes": 114174,
+      "sha256": "33e3ff56c7d478b8e9a2c3955efd6295c7cb307a10890b7854b360f4822765a8"
+    },
+    {
+      "path": "public/assets/originals/418818ae21f08b8a918fe7fd51b767a09d771c24538dec205bb7460aa167b4e3.png",
+      "bytes": 1513033,
+      "sha256": "418818ae21f08b8a918fe7fd51b767a09d771c24538dec205bb7460aa167b4e3"
+    },
+    {
+      "path": "public/assets/originals/49e02adb2f76dae9adfda725eb2acb7ff93b46d1353b173ddacfbae6038d1295.png",
+      "bytes": 723912,
+      "sha256": "49e02adb2f76dae9adfda725eb2acb7ff93b46d1353b173ddacfbae6038d1295"
+    },
+    {
+      "path": "public/assets/originals/4c396e6cfafe5594fdfebef3d0323943a935f9349bf0f1168982f8a787b24bf5.png",
+      "bytes": 1236995,
+      "sha256": "4c396e6cfafe5594fdfebef3d0323943a935f9349bf0f1168982f8a787b24bf5"
+    },
+    {
+      "path": "public/assets/originals/4ed7da15225af4ab4f5652dd704d9724a4378f4d26441df0eb49b4522c974f62.jpg",
+      "bytes": 110904,
+      "sha256": "4ed7da15225af4ab4f5652dd704d9724a4378f4d26441df0eb49b4522c974f62"
+    },
+    {
+      "path": "public/assets/originals/55aa692aff03b9f87279a64882d2b4755c6250fc43cbd16a89234c3573fe92d3.png",
+      "bytes": 1057602,
+      "sha256": "55aa692aff03b9f87279a64882d2b4755c6250fc43cbd16a89234c3573fe92d3"
+    },
+    {
+      "path": "public/assets/originals/5ceeaae6034f42f1c07447ebf85d2ee900a137dd9c1203e219f6f68c18c97c52.jpg",
+      "bytes": 176664,
+      "sha256": "5ceeaae6034f42f1c07447ebf85d2ee900a137dd9c1203e219f6f68c18c97c52"
+    },
+    {
+      "path": "public/assets/originals/603d622aa12bdf16cfbfa42f718d9d6fbd680f4ba52e12db4c76f4f650555d04.png",
+      "bytes": 1054904,
+      "sha256": "603d622aa12bdf16cfbfa42f718d9d6fbd680f4ba52e12db4c76f4f650555d04"
+    },
+    {
+      "path": "public/assets/originals/6acd3599d9712789a96b75dcf2e1a4694dbb45b55bdb2ff6d247296322431746.jpg",
+      "bytes": 135065,
+      "sha256": "6acd3599d9712789a96b75dcf2e1a4694dbb45b55bdb2ff6d247296322431746"
+    },
+    {
+      "path": "public/assets/originals/6ecb2e9333fd32eacf86d885910d97c340cf179242a3487d2307814008aa27fb.png",
+      "bytes": 1268947,
+      "sha256": "6ecb2e9333fd32eacf86d885910d97c340cf179242a3487d2307814008aa27fb"
+    },
+    {
+      "path": "public/assets/originals/6f54d2bd34b48d1c75ec8f2ed8cedf996344f9146ad58f46038e5e00940a189e.jpg",
+      "bytes": 165899,
+      "sha256": "6f54d2bd34b48d1c75ec8f2ed8cedf996344f9146ad58f46038e5e00940a189e"
+    },
+    {
+      "path": "public/assets/originals/795f617611ca8bb3f8a481e90f4745d436e0f435ddf063d9e1121acf1df6237e.jpg",
+      "bytes": 119718,
+      "sha256": "795f617611ca8bb3f8a481e90f4745d436e0f435ddf063d9e1121acf1df6237e"
+    },
+    {
+      "path": "public/assets/originals/80ae83ddb9a1375e0139bc5b37bdd7bf1d11947f9c8c38a67cff60a8c009e052.jpg",
+      "bytes": 175460,
+      "sha256": "80ae83ddb9a1375e0139bc5b37bdd7bf1d11947f9c8c38a67cff60a8c009e052"
+    },
+    {
+      "path": "public/assets/originals/8a7a4b0b9c65af08ca2e0142bb9afd7e6659277775aabdd19621470d39070d8f.jpg",
+      "bytes": 112058,
+      "sha256": "8a7a4b0b9c65af08ca2e0142bb9afd7e6659277775aabdd19621470d39070d8f"
+    },
+    {
+      "path": "public/assets/originals/9a4c8a36c496514c6c68a4573da37b9ba63f26de1079f51d54f89c94aed9178c.png",
+      "bytes": 2729985,
+      "sha256": "9a4c8a36c496514c6c68a4573da37b9ba63f26de1079f51d54f89c94aed9178c"
+    },
+    {
+      "path": "public/assets/originals/ac65dad92f832820d8b5eda0164bd06adce9357db9b88fd0408e27e86986acd9.jpg",
+      "bytes": 908874,
+      "sha256": "ac65dad92f832820d8b5eda0164bd06adce9357db9b88fd0408e27e86986acd9"
+    },
+    {
+      "path": "public/assets/originals/cb6ae344faafcc444cab8273ed06d2cf1a284b2cfdb11394c00114f6fc9dbb16.png",
+      "bytes": 1240111,
+      "sha256": "cb6ae344faafcc444cab8273ed06d2cf1a284b2cfdb11394c00114f6fc9dbb16"
+    },
+    {
+      "path": "public/assets/originals/cc1915ade09d99d15237c25656d078a9c67584a9862c0461cd767ad7db8a6b0b.png",
+      "bytes": 645976,
+      "sha256": "cc1915ade09d99d15237c25656d078a9c67584a9862c0461cd767ad7db8a6b0b"
+    },
+    {
+      "path": "public/assets/originals/d3f5cdd4a8295f6954b7179340f467bc84ef74a53672993468cdc3a656c8d70a.png",
+      "bytes": 673405,
+      "sha256": "d3f5cdd4a8295f6954b7179340f467bc84ef74a53672993468cdc3a656c8d70a"
+    },
+    {
+      "path": "public/assets/originals/d643412143a405a9cdc241bf530da26e0ebc4a118668617102dde50ca4a86455.png",
+      "bytes": 1399524,
+      "sha256": "d643412143a405a9cdc241bf530da26e0ebc4a118668617102dde50ca4a86455"
+    },
+    {
+      "path": "public/assets/originals/da2f9abb6442cfc5d94e15c918444cdcff1eb0c7aa04e0ca6675bccc9972fe6e.png",
+      "bytes": 1083128,
+      "sha256": "da2f9abb6442cfc5d94e15c918444cdcff1eb0c7aa04e0ca6675bccc9972fe6e"
+    },
+    {
+      "path": "public/assets/originals/ddf60a59b307c3ebf8b8ea960325cbad7a0bb07b76648f37c01cb96401d64bf2.png",
+      "bytes": 1139230,
+      "sha256": "ddf60a59b307c3ebf8b8ea960325cbad7a0bb07b76648f37c01cb96401d64bf2"
+    },
+    {
+      "path": "public/assets/originals/e4d7a21058826552fb1248dacf5b4a7e13857ae0f954456ac983528429c9419d.png",
+      "bytes": 1030070,
+      "sha256": "e4d7a21058826552fb1248dacf5b4a7e13857ae0f954456ac983528429c9419d"
+    },
+    {
+      "path": "public/assets/originals/e666de7a7b8b15e4aaaa584140f0f87856825b6ccbd66155df7b78798d820eab.jpg",
+      "bytes": 75355,
+      "sha256": "e666de7a7b8b15e4aaaa584140f0f87856825b6ccbd66155df7b78798d820eab"
+    },
+    {
+      "path": "public/assets/originals/eb83d35038f1302ac246ef38021809eb1bf40b08e481443bbef5fa652c7d83ff.png",
+      "bytes": 1113724,
+      "sha256": "eb83d35038f1302ac246ef38021809eb1bf40b08e481443bbef5fa652c7d83ff"
+    },
+    {
+      "path": "public/assets/originals/f3c8bc16032eb29405330a892be3742d4a74b667aa66bc8dcff15e40231d3f12.jpg",
+      "bytes": 995424,
+      "sha256": "f3c8bc16032eb29405330a892be3742d4a74b667aa66bc8dcff15e40231d3f12"
+    },
+    {
+      "path": "public/assets/products/emerald-royale-detail.png",
+      "bytes": 2735401,
+      "sha256": "b943586c7b1b6cfff2836b3dbf57ee658116e693728d272f373cfc3bc8899b67"
+    },
+    {
+      "path": "public/assets/products/emerald-royale-lifestyle.png",
+      "bytes": 2316236,
+      "sha256": "67cd88663e898d4a825152435e95f662c51abfbaa2bc1f0ee0230587cf4b9ce7"
+    },
+    {
+      "path": "public/assets/products/emerald-royale-side.png",
+      "bytes": 2281200,
+      "sha256": "db96581e3d08b4980223a8a9e5ed4dbcf09e1042db695bc81b478fdd5342ab1f"
+    },
+    {
+      "path": "public/assets/products/flamingo-pool-detail.png",
+      "bytes": 2741133,
+      "sha256": "51345b0b96b6138aec854aa50e4bd42a1e31e51bd737a2b62e9b2bccde10265a"
+    },
+    {
+      "path": "public/assets/products/flamingo-pool-lifestyle.png",
+      "bytes": 2330402,
+      "sha256": "f9433af95fa4f100889cc29e73d0badbab593de5161ff46fc9b1afdb05a59aef"
+    },
+    {
+      "path": "public/assets/products/flamingo-pool-side.png",
+      "bytes": 2073785,
+      "sha256": "a37204df67f3d6a6b2380db1396f3c778a70c9288d6161d656000a85409388ab"
+    },
+    {
+      "path": "public/assets/products/heritage-artist-detail.png",
+      "bytes": 2588352,
+      "sha256": "be5456dcee6450593a9117c6eb4837ef2649023db549fa7b7db5c88169e7ee97"
+    },
+    {
+      "path": "public/assets/products/heritage-artist-lifestyle.png",
+      "bytes": 2289057,
+      "sha256": "6b0029adbf51ab12b4438f8f0bda84a7aa46e9e8a9a8235ba720645bc599f76d"
+    },
+    {
+      "path": "public/assets/products/heritage-artist-side.png",
+      "bytes": 2066460,
+      "sha256": "3ec6b135491c22d72b4887d8d5dd128454d954c3882a9ed64aef4a24baa3c01d"
+    },
+    {
+      "path": "public/assets/products/inferno-pro-detail.png",
+      "bytes": 2382408,
+      "sha256": "11c862e68ecf586516a413428debd2314df5d220751e9f0679b5019c494de4bb"
+    },
+    {
+      "path": "public/assets/products/inferno-pro-lifestyle.png",
+      "bytes": 2200366,
+      "sha256": "7e8e5b2b23c73afbf05ad746a9280c99e76ac0886b8e6935c8120b8d3b6cfbf3"
+    },
+    {
+      "path": "public/assets/products/inferno-pro-side.png",
+      "bytes": 2066749,
+      "sha256": "4ffa70b9ab17d2741569c2a03dd8dcd6343ee7570907c6fd94e4bc57fbb2371d"
+    },
+    {
+      "path": "public/assets/products/onyx-paisley-detail.png",
+      "bytes": 2380731,
+      "sha256": "e3f00a678319fac2dbf64f720d94e0802590442d5b2bdc4a9ddff5f261d74a78"
+    },
+    {
+      "path": "public/assets/products/onyx-paisley-lifestyle.png",
+      "bytes": 2257659,
+      "sha256": "86a9319c2b4ab9fed0979264ad7c2a6dac15cb4419001fa6a880cbe1524469dc"
+    },
+    {
+      "path": "public/assets/products/onyx-paisley-side.png",
+      "bytes": 1749616,
+      "sha256": "d0891c60f4c3f72224d3163cd8447bb270c4e5185a7b678fc446df86811a3337"
+    },
+    {
+      "path": "public/assets/products/royal-equestrian-detail.png",
+      "bytes": 2672354,
+      "sha256": "3e2d06af4efca3325cc079482395f7acb773c87e3432f3990253f5f0f3a42aad"
+    },
+    {
+      "path": "public/assets/products/royal-equestrian-lifestyle.png",
+      "bytes": 2452619,
+      "sha256": "c61377c58cfe02dadb7f10c7cacf974e5b41a4184641db1d4ead625ff52a0143"
+    },
+    {
+      "path": "public/assets/products/royal-equestrian-side.png",
+      "bytes": 1987080,
+      "sha256": "d9850dc86eff8d3dae5005c42823e7949066b03bca65c8112e5c56c92513cc77"
+    },
+    {
+      "path": "public/assets/products/royal-heritage-vanity-detail.png",
+      "bytes": 2564671,
+      "sha256": "acf25b16e2d7099cdce3d755ba14693354589551a2b4cc06c6a6d6441a554ac1"
+    },
+    {
+      "path": "public/assets/products/royal-heritage-vanity-lifestyle.png",
+      "bytes": 2119355,
+      "sha256": "46c0eca2fa906c5b82e63235523600a716189f6fa252d3f46094cef7a9eaf7ec"
+    },
+    {
+      "path": "public/assets/products/royal-heritage-vanity-side.png",
+      "bytes": 2224121,
+      "sha256": "49d2dac2b5a7dc886b6fb5067f7170861a0f13cffa14384f0509a09a4dcf21b8"
+    },
+    {
+      "path": "public/assets/products/royal-lion-baroque-detail.png",
+      "bytes": 3169009,
+      "sha256": "514d946c4b6be39cba7d21c682e6b07d4b10b7d6ff72dfc9b2ac7e51b0ba246f"
+    },
+    {
+      "path": "public/assets/products/royal-lion-baroque-lifestyle.png",
+      "bytes": 2483211,
+      "sha256": "85bfe21dd9d657311357330b20d293fa9d54b2266661b2809f5a18101600548d"
+    },
+    {
+      "path": "public/assets/products/royal-lion-baroque-side.png",
+      "bytes": 2205412,
+      "sha256": "7181efe5db5f568bb0aba13dcbe75b81a41d9ff836aa523eb6d245d0ff60414a"
+    },
+    {
+      "path": "public/assets/products/velvet-luxury-detail.png",
+      "bytes": 2371758,
+      "sha256": "77ca3192136225c6d0bb6078e6773d8b12e26bf24ea8afa815d54958b813c812"
+    },
+    {
+      "path": "public/assets/products/velvet-luxury-lifestyle.png",
+      "bytes": 2071953,
+      "sha256": "26dba952806669f5de23b5ad87fa6f8d79215750cd774071b29f6bba628cc97f"
+    },
+    {
+      "path": "public/assets/products/velvet-luxury-side.png",
+      "bytes": 1410773,
+      "sha256": "32b512ba59f331b86730b7f9de15f177aa4c973f4bbabbd6afb25ebbe434f2ec"
+    },
+    {
+      "path": "public/assets/products/velvet-rose-detail.png",
+      "bytes": 2593644,
+      "sha256": "c5671172267dee63afbff8c7698a05399992d27d5baf5a5c6dab0968ce6a1451"
+    },
+    {
+      "path": "public/assets/products/velvet-rose-lifestyle.png",
+      "bytes": 2393948,
+      "sha256": "54a7efa116a5f3cdaae68b2b48a01817d63bcd68e64061a52a165b7fc29e3c09"
+    },
+    {
+      "path": "public/assets/products/velvet-rose-side.png",
+      "bytes": 2139804,
+      "sha256": "3359ac524d5e4d164db82d46e870a9e4824e391e85d6e39ad4fa12aebcbe3646"
+    },
+    {
+      "path": "public/icons/apple-touch-icon.png",
+      "bytes": 3940,
+      "sha256": "70ada3b50303bc2a308559a7354c687db9da9959f3bc4f7a42a7dafc26cbcebf"
+    },
+    {
+      "path": "public/icons/icon-192.png",
+      "bytes": 4282,
+      "sha256": "89fbb1052a4dfe63f2eef2e952ba236202ff769202246bd631191445f90df66e"
+    },
+    {
+      "path": "public/icons/icon-512.png",
+      "bytes": 17458,
+      "sha256": "44d12a0ea44a9643eb6db9608dd9395ee1e503bd6a6ab4ff45fddf8170ed041b"
+    },
+    {
+      "path": "public/icons/maskable-512.png",
+      "bytes": 12575,
+      "sha256": "54d8c1d6949d83e89190c38158017a9d3138d79f0db3db69c776131d97ed2885"
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "bytes": 666,
+      "sha256": "60bf60da4cc39970ce8f0b7a42acb4511aabb363829eb687d4a8a954b2af7c0d"
+    },
+    {
+      "path": "public/offline.html",
+      "bytes": 502,
+      "sha256": "05fd640b1c097d8fff1d0df06153e54b55a3522908a5871fc23d76f44053ea07"
+    },
+    {
+      "path": "public/paypal-button.png",
+      "bytes": 33053,
+      "sha256": "f7445d24a02dec33021a4d75f3d6f5966b13d4201b217a0e4a75ff82b6bc26bf"
+    },
+    {
+      "path": "public/robots.txt",
+      "bytes": 478,
+      "sha256": "9985f58802d9854fd42958d897fcfe21998e423c626c845749858da8271751ac"
+    },
+    {
+      "path": "public/sitemap.xml",
+      "bytes": 7844,
+      "sha256": "afc7e73e1631edc505c2659663c93479696d8c3149b9a71512ee79d5b6fbb8d7"
+    },
+    {
+      "path": "public/sw.js",
+      "bytes": 1310,
+      "sha256": "257591817d5ed7365214a4bb5e6bab05efebca4e156b30f61bca198584c73106"
+    },
+    {
+      "path": "scripts/check-source.mjs",
+      "bytes": 1772,
+      "sha256": "222b2e97169b19a229aa75e9452247227cc98da6005c4bafe0f74d370ed1a751"
+    },
+    {
+      "path": "scripts/create-admin.mjs",
+      "bytes": 1377,
+      "sha256": "3350d41b79ac73c2619bdd63868cc94b4ca7caae3454cd3cd19285a71833145e"
+    },
+    {
+      "path": "scripts/deploy-check.mjs",
+      "bytes": 965,
+      "sha256": "afa0698ca39da8dd2b1d1cadd3e88b5ca8fd8d4073b8b860f4463299d3993568"
+    },
+    {
+      "path": "scripts/deploy-preview.mjs",
+      "bytes": 2414,
+      "sha256": "d751e24bad9dabac8299ee48e2e429c01f788ae82d887e52375493268a7274bf"
+    },
+    {
+      "path": "scripts/migrate-media.mjs",
+      "bytes": 4977,
+      "sha256": "13667aeb035d097ded53c6aaa861e7fd6dc6abdde6b695a9940da5f9e98de7d5"
+    },
+    {
+      "path": "scripts/prepare-preview-assets.mjs",
+      "bytes": 1233,
+      "sha256": "1ac803cfb421392b07f2f17ce6d73ae7245ebb06005ab536719814016fa1e59b"
+    },
+    {
+      "path": "scripts/prepare-release.mjs",
+      "bytes": 4106,
+      "sha256": "75a42fddf8a9a2eff6f45f8cdcdf0966ce6f469e2101f7f2245b1e6815c114f3"
+    },
+    {
+      "path": "seeds/catalog.sql",
+      "bytes": 46922,
+      "sha256": "a147c3abb20af1780e0509a4b9f152bdb505a6c06bc16979acf178432c81f247"
+    },
+    {
+      "path": "slider/ChatGPT Image Mar 1, 2026, 06_31_47 PM.png",
+      "bytes": 1867889,
+      "sha256": "10c5de9649a50da7a71b660050dfb89b8f7fad1b5d2dbf1bb4521edcca43a7a0"
+    },
+    {
+      "path": "slider/ChatGPT Image Mar 1, 2026, 07_00_20 PM.png",
+      "bytes": 2433736,
+      "sha256": "e307c6bd1c819c4825bff3a8937f58b26d3edd7ea41861462f97053268d23bd9"
+    },
+    {
+      "path": "slider/image_2026-02-25_22-42-40.png",
+      "bytes": 1979523,
+      "sha256": "cb56c526a02e3f110e419249fba12b4ef323367dbba47954e5bad915a5a06199"
+    },
+    {
+      "path": "slider/photo_2026-03-05_22-14-50.jpg",
+      "bytes": 176859,
+      "sha256": "c043414aeda2d5b2d23c8535ece4c5f7f77feb8f1c2d8f91f90704beaba35130"
+    },
+    {
+      "path": "tailwind.config.js",
+      "bytes": 686,
+      "sha256": "0a5b1283c0b63f018064131009c0fc8a05a065bbdbd88fab8ae091394270da5f"
+    },
+    {
+      "path": "tests/commerce.test.ts",
+      "bytes": 7511,
+      "sha256": "94d8b44fcf69b0419ae4f13fae586b117596fcdf8b2f5dc7efe3c6ed40a747df"
+    },
+    {
+      "path": "tests/final-verification.test.ts",
+      "bytes": 25130,
+      "sha256": "37ca155f991918f340b3510583ba0487ef4e1affc87b999e80ed84e09b27c790"
+    },
+    {
+      "path": "tests/helpers.ts",
+      "bytes": 6749,
+      "sha256": "f8cf415ab2d221e04eb4833d1150067c85e3597c76f5677fce4043dcf3a52ba8"
+    },
+    {
+      "path": "tests/media-business.test.ts",
+      "bytes": 5632,
+      "sha256": "da3a39052391a85b05aeee841a1c8588c3a7a85afd8fc51d2927d98602d409ee"
+    },
+    {
+      "path": "tests/payments.test.ts",
+      "bytes": 4834,
+      "sha256": "08d57861761f2cdefe76a6fa0bc9aba74fd1684f778be02f0ce64e59f57424c8"
+    },
+    {
+      "path": "tests/security.test.ts",
+      "bytes": 7906,
+      "sha256": "7303ce9d6a9a88425977acff350c06279dd88461622f262da267ca731052db21"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 768,
+      "sha256": "82b240f97e9fbdb7adb585cbe6a748b44c3d0fdd5d5ed76c5f142be30241b25c"
+    },
+    {
+      "path": "types.ts",
+      "bytes": 634,
+      "sha256": "fdab1e05c4fad829f704014695fd3ec948f9217bfbec2e4276f7a2eb68b86248"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 2083,
+      "sha256": "2e0b054c95a55b79965dd5ffbdf3ddac517278faed70c00fbe791a7b8c81f643"
+    },
+    {
+      "path": "worker/admin.ts",
+      "bytes": 28403,
+      "sha256": "0d01732e4c860a887cdcd548e9e10e71ced3133b907e6ed28b66c4e20716681e"
+    },
+    {
+      "path": "worker/auth.ts",
+      "bytes": 13530,
+      "sha256": "183ede03f8a2f8df93f5d2f961af048bc4eccd03d6da53673a407402ca12a290"
+    },
+    {
+      "path": "worker/business.ts",
+      "bytes": 16225,
+      "sha256": "825a65d5def9139f54f91e63c204a5fe46a897c76392178ab95efbf26af01273"
+    },
+    {
+      "path": "worker/commerce.ts",
+      "bytes": 20548,
+      "sha256": "f95008323036508bfb04d2a65d3ae67f960a76a9006aeb474718805abba8273f"
+    },
+    {
+      "path": "worker/core.ts",
+      "bytes": 11307,
+      "sha256": "a72ded7701c5b9914b556c29a2cd875fc6bdd43aab67f69fa35f5b1b871d55dc"
+    },
+    {
+      "path": "worker/customer.ts",
+      "bytes": 16934,
+      "sha256": "42af15c9a3af6bdd320176736ccdf4333eb305c388dcfc6efdb7fd37bc26876f"
+    },
+    {
+      "path": "worker/index.ts",
+      "bytes": 14072,
+      "sha256": "e44e2879cdf5ffdc14cddcb2ee0ac7caadb9326697b33a9f3a0e1d28f8f4919b"
+    },
+    {
+      "path": "worker/mail.ts",
+      "bytes": 2136,
+      "sha256": "27cf0ab1e00823104dbd080ed34e7237df37bac5e372c8b106b0ac45c7e4208b"
+    },
+    {
+      "path": "worker/media.ts",
+      "bytes": 8298,
+      "sha256": "e4406ed9020bf45a012fd34d3e8b5047500338dff5a71b690da324396ef9f42d"
+    },
+    {
+      "path": "worker/microsoft.ts",
+      "bytes": 11426,
+      "sha256": "359664d60ed55b369ee0824ae2dcc3fcc7fb0a111568453764e8d5b391708869"
+    },
+    {
+      "path": "worker/payments.ts",
+      "bytes": 19028,
+      "sha256": "f80371b4b9aee5eaae3650460cd5991e697a7a18360193719ff5f04cacb63736"
+    },
+    {
+      "path": "worker/reports.ts",
+      "bytes": 9036,
+      "sha256": "19f07c71abf2f85a427b0654906281fb3df666b2a6571ddf2e7a67b9c77898c4"
+    },
+    {
+      "path": "worker/shipping.ts",
+      "bytes": 5333,
+      "sha256": "b23b0febe29359d49768b0a292bb83ae37e57bec2ff58290b7124559d360d571"
+    },
+    {
+      "path": "worker/types.ts",
+      "bytes": 2155,
+      "sha256": "a6218a2371edfd9480c542d07b63c7ae45d15b99dd65cc3c19bc428f9fa06a31"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "bytes": 1397,
+      "sha256": "dcfd9ef01f3282d14b6478ddd4a681fe4c3f423fe13bdd3bdf2b9545886958a1"
+    },
+    {
+      "path": "wrangler.local.jsonc",
+      "bytes": 850,
+      "sha256": "e2cec848faa15730da1c1aebb9008b8bac14f4944c9f5252257addfd736efa1b"
+    },
+    {
+      "path": "wrangler.preview.admin.jsonc",
+      "bytes": 1303,
+      "sha256": "373b736e1273d3dbf882784de56fba5448a136d52276e73f8956c45385c4633a"
+    },
+    {
+      "path": "wrangler.preview.auth.jsonc",
+      "bytes": 1302,
+      "sha256": "c2542f10465895b621608cb4d3ce6f789ff94d8941b1d06dd0fb9318dfdf123b"
+    },
+    {
+      "path": "wrangler.preview.jsonc",
+      "bytes": 1297,
+      "sha256": "0e4cc0a9b4485f65f9e609fab124558b4fb41be989cde4bf200441a1cf034980"
+    }
+  ],
+  "secretScan": "passed against known local app/admin credentials and common credential patterns"
+}

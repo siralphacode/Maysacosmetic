@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+Allow: /google-merchant-feed.php
+Disallow: /admin
+Disallow: /admin/
+Disallow: /portal
+Disallow: /portal/
+
+User-agent: Googlebot
+Allow: /
+Allow: /shop
+Allow: /google-merchant-feed.php
+Disallow: /admin
+Disallow: /portal
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+Allow: /shop
+Allow: /checkout
+Allow: /return-policy
+Allow: /terms-and-conditions
+Disallow: /admin
+Disallow: /portal
+
+Sitemap: https://maysacosmetic.uk/sitemap.xml

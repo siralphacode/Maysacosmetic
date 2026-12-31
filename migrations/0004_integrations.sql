@@ -1,0 +1,4 @@
+CREATE TABLE mc_oauth_states(state_hash TEXT PRIMARY KEY,administrator_id TEXT NOT NULL REFERENCES mc_administrators(id),session_id TEXT NOT NULL REFERENCES mc_sessions(id),verifier TEXT NOT NULL,expires_at TEXT NOT NULL);
+CREATE TABLE mc_oauth_receipts(state_hash TEXT PRIMARY KEY,consumed_at TEXT NOT NULL);
+CREATE TABLE mc_oauth_connections(administrator_id TEXT PRIMARY KEY REFERENCES mc_administrators(id),provider TEXT NOT NULL,connected_email TEXT NOT NULL,encrypted_credentials TEXT NOT NULL,updated_at TEXT NOT NULL);
+CREATE TABLE mc_email_deliveries(id TEXT PRIMARY KEY,draft_id TEXT NOT NULL REFERENCES mc_email_drafts(id),version INTEGER NOT NULL,provider_message_id TEXT,status TEXT NOT NULL CHECK(status IN('preparing','sending','sent','review')),created_at TEXT NOT NULL,updated_at TEXT NOT NULL,UNIQUE(draft_id,version));
