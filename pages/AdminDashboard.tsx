@@ -12,6 +12,7 @@ import { Menu, X } from "lucide-react";
 import { api, send, formatMoney } from "../lib/api";
 import { getAdministrator, loginAdmin, logoutAdmin } from "../lib/adminApi";
 import Turnstile from "../components/Turnstile";
+import ProductImages from "../components/ProductImages";
 import {
   Editor,
   Table,
@@ -67,6 +68,7 @@ export default function AdminDashboard() {
     [data, setData] = useState<any>({}),
     [categories, setCategories] = useState<any[]>([]),
     [editor, setEditor] = useState<any>(null),
+    [imagePending, setImagePending] = useState(false),
     [selected, setSelected] = useState<any>(null),
     [mobile, setMobile] = useState(false),
     [loading, setLoading] = useState(false),
@@ -129,6 +131,18 @@ export default function AdminDashboard() {
         await load();
       },
     });
+  const closeEditor = () => {
+    if (
+      imagePending &&
+      !confirm(
+        "Discard unsaved gallery changes? Uploaded originals will remain in Media.",
+      )
+    )
+      return false;
+    setImagePending(false);
+    setEditor(null);
+    return true;
+  };
   if (!checked)
     return (
       <div className="min-h-screen bg-black text-white p-12">
@@ -214,6 +228,7 @@ export default function AdminDashboard() {
             <button
               key={label}
               onClick={() => {
+                if (!closeEditor()) return;
                 setView(label);
                 setData({});
                 setSelected(null);
@@ -277,7 +292,21 @@ export default function AdminDashboard() {
             key={editor.title + JSON.stringify(editor.initial)}
             {...editor}
             categories={categories}
-            onClose={() => setEditor(null)}
+            saveDisabled={imagePending}
+            children={
+              editor.fields === productFields && editor.initial.id ? (
+                <ProductImages
+                  product={
+                    data.products?.find(
+                      (p: any) => p.id === editor.initial.id,
+                    ) || editor.initial
+                  }
+                  onSaved={load}
+                  onPendingChange={setImagePending}
+                />
+              ) : undefined
+            }
+            onClose={closeEditor}
           />
         ) : (
           <>
@@ -484,6 +513,7 @@ export default function AdminDashboard() {
                     }
                     edit={edit}
                     run={run}
+                    onImagesSaved={load}
                   />
                 )}
               </>

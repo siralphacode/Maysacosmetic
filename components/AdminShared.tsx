@@ -42,6 +42,8 @@ export function Editor({
   onSave,
   onClose,
   categories = [],
+  children,
+  saveDisabled = false,
 }: {
   title: string;
   fields: Field[];
@@ -49,6 +51,8 @@ export function Editor({
   onSave: (d: any) => Promise<void>;
   onClose: () => void;
   categories?: any[];
+  children?: React.ReactNode;
+  saveDisabled?: boolean;
 }) {
   const [data, setData] = useState<any>(() =>
       Object.fromEntries(
@@ -72,9 +76,11 @@ export function Editor({
           Close
         </button>
       </div>
+      {children}
       <form
         onSubmit={async (e) => {
           e.preventDefault();
+          if (saveDisabled) return;
           setSaving(true);
           setError("");
           try {
@@ -188,10 +194,15 @@ export function Editor({
         </div>
         <button
           className={button + " bg-amber-500 text-black"}
-          disabled={saving}
+          disabled={saving || saveDisabled}
         >
           {saving ? "Saving..." : "Save changes"}
         </button>
+        {saveDisabled && (
+          <p className="text-xs text-amber-300">
+            Save or discard product image changes before saving product details.
+          </p>
+        )}
       </form>
     </section>
   );

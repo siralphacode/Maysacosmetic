@@ -1,5 +1,5 @@
 {
-  "preparedAt": "2027-01-01T12:20:21.481Z",
+  "preparedAt": "2027-01-01T17:23:04.459Z",
   "repository": "siralphacode/Maysacosmetic",
   "branch": "main",
   "pushPerformed": false,
@@ -92,13 +92,13 @@
     },
     {
       "path": "components/AdminShared.tsx",
-      "bytes": 7952,
-      "sha256": "59ae2ad4ecb35118a28c8b16e5148ba5030d2332505eacc8d34e3eb1e95c66b7"
+      "bytes": 8296,
+      "sha256": "8aa7ac6ccfc2fb1b2d1838de1f32bdbb5b50cd96b262c6faccfaaad793185554"
     },
     {
       "path": "components/AdminTools.tsx",
-      "bytes": 19456,
-      "sha256": "f4e6449920e4fd02a20cb363a14837787fff352b0cfa378e1bb2ef30495373a2"
+      "bytes": 16730,
+      "sha256": "f7e0751745dafc0bb1c0566ef06f1aa36d6cee37c9c7e5a02faf1c85725b81eb"
     },
     {
       "path": "components/HostnameRoutes.tsx",
@@ -114,6 +114,11 @@
       "path": "components/ProductCommunity.tsx",
       "bytes": 2961,
       "sha256": "1f67beafe5349105adc97ef842717a41e118996e43e13ada98c8d012b5fbe4b9"
+    },
+    {
+      "path": "components/ProductImages.tsx",
+      "bytes": 13427,
+      "sha256": "659273b6b5116988b0646668b16e643be9dc7104fba935fd21de9dbb7e7d02af"
     },
     {
       "path": "components/PwaInstall.tsx",
@@ -242,8 +247,8 @@
     },
     {
       "path": "pages/AdminDashboard.tsx",
-      "bytes": 53627,
-      "sha256": "6c6ecbc2310c200f5783c8a4578b13ed30a9dc2bc45e5becc61d213cabc604fa"
+      "bytes": 54583,
+      "sha256": "7cf94dcb33182be5cc837cd6bda2f3ce5284f77a5745afcc274f1f768566433a"
     },
     {
       "path": "pages/AffiliatePortal.tsx",
@@ -879,6 +884,11 @@
       "path": "tests/payments.test.ts",
       "bytes": 4834,
       "sha256": "08d57861761f2cdefe76a6fa0bc9aba74fd1684f778be02f0ce64e59f57424c8"
+    },
+    {
+      "path": "tests/product-images-ui.test.ts",
+      "bytes": 4038,
+      "sha256": "a08c84facb5273cff5468d236cac641967858304fff066e49337eabfbf65619b"
     },
     {
       "path": "tests/security.test.ts",

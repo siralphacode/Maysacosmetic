@@ -1,3 +1,4 @@
+import ProductImages from "./ProductImages";
 import React, { useEffect, useState } from "react";
 import { api, send, formatMoney } from "../lib/api";
 import { input, button, card, f, Table } from "./AdminShared";
@@ -5,25 +6,13 @@ export function ProductTools({
   product,
   edit,
   run,
+  onImagesSaved,
 }: {
+  onImagesSaved?: () => Promise<unknown>;
   product: any;
   edit: any;
   run: any;
 }) {
-  const [images, setImages] = useState<any[]>(product.images || []),
-    [media, setMedia] = useState<any[]>([]);
-  useEffect(() => {
-    setImages(product.images || []);
-    void api("/admin/media")
-      .then((p) =>
-        setMedia(
-          p.media.filter(
-            (m: any) => m.visibility === "public" && m.status === "active",
-          ),
-        ),
-      )
-      .catch(() => {});
-  }, [product]);
   return (
     <section className={card + " space-y-6"}>
       <h2 className="font-serif text-2xl">{product.name}</h2>
@@ -98,93 +87,7 @@ export function ProductTools({
           </>
         )}
       />
-      <h3>Product images / video</h3>
-      <p className="text-xs text-zinc-500">
-        The first file is the primary image. Reorder, edit descriptions, then
-        save. Upload new files through Media.
-      </p>
-      {images.map((image, i) => (
-        <div
-          key={image.id || image.media_id || i}
-          className="flex flex-wrap items-center gap-3"
-        >
-          <a
-            href={image.url || image.legacy_url || "/media/" + image.media_id}
-            target="_blank"
-            rel="noreferrer"
-            className="underline"
-          >
-            Preview {i + 1}
-          </a>
-          <input
-            className={input + " max-w-sm"}
-            value={image.alt}
-            onChange={(e) =>
-              setImages(
-                images.map((x, n) =>
-                  n === i ? { ...x, alt: e.target.value } : x,
-                ),
-              )
-            }
-          />
-          <button
-            className={button}
-            disabled={!i}
-            onClick={() => {
-              const next = [...images];
-              [next[i - 1], next[i]] = [next[i], next[i - 1]];
-              setImages(next);
-            }}
-          >
-            Move up
-          </button>
-          <button
-            className={button}
-            onClick={() => setImages(images.filter((_, n) => n !== i))}
-          >
-            Remove
-          </button>
-        </div>
-      ))}
-      <select
-        className={input}
-        value=""
-        onChange={(e) => {
-          const m = media.find((m) => m.id === e.target.value);
-          if (m)
-            setImages([
-              ...images,
-              { media_id: m.id, alt: m.alt, url: "/media/" + m.id },
-            ]);
-        }}
-      >
-        <option value="">Add uploaded public media?</option>
-        {media.map((m) => (
-          <option key={m.id} value={m.id}>
-            {m.original_name}
-          </option>
-        ))}
-      </select>
-      <button
-        className={button + " bg-amber-500 text-black"}
-        onClick={() =>
-          void run(() =>
-            send(
-              "/admin/products/" + product.id + "/images",
-              {
-                images: images.map((i) => ({
-                  media_id: i.media_id || null,
-                  legacy_url: i.legacy_url || null,
-                  alt: i.alt,
-                })),
-              },
-              "PUT",
-            ),
-          )
-        }
-      >
-        Save image order
-      </button>
+      <ProductImages product={product} onSaved={onImagesSaved} />
       <button
         className={button}
         onClick={() =>
