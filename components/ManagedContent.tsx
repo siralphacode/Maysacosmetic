@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { api } from "../lib/api";
+import { surface } from "../lib/api";
 export const SiteContext = createContext<any>({
   site: {},
   pages: [],
@@ -9,7 +10,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<any>({ site: {}, pages: [], banners: [] });
   useEffect(() => {
     const load = () =>
-      api("/site")
+      api(surface() === "store" ? "/site" : "/branding")
         .then(setData)
         .catch(() => {});
     void load();

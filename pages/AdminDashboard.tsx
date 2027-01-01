@@ -1,3 +1,4 @@
+import MediaLibrary from "../components/MediaLibrary";
 import {
   LineChart,
   Line,
@@ -13,6 +14,7 @@ import { api, send, formatMoney } from "../lib/api";
 import { getAdministrator, loginAdmin, logoutAdmin } from "../lib/adminApi";
 import Turnstile from "../components/Turnstile";
 import ProductImages from "../components/ProductImages";
+import BrandIdentity from "../components/BrandIdentity";
 import {
   Editor,
   Table,
@@ -168,7 +170,7 @@ export default function AdminDashboard() {
             }
           }}
         >
-          <img src="/LOGO.png" alt="MAYSA COSMETIC" className="h-20 mx-auto" />
+          <BrandIdentity />
           <h1 className="font-serif text-3xl text-center">Maysa Admin</h1>
           <p className="text-zinc-400 text-xs">
             Independent administration access
@@ -222,7 +224,9 @@ export default function AdminDashboard() {
           "lg:block w-64 shrink-0 bg-[#101012] border-r border-white/5 p-6 overflow-y-auto lg:sticky lg:top-0 lg:h-screen"
         }
       >
-        <img src="/LOGO.png" alt="MAYSA COSMETIC" className="h-12 mb-7" />
+        <div className="mb-7">
+          <BrandIdentity />
+        </div>
         <nav className="space-y-1">
           {Object.keys(endpoints).map((label) => (
             <button
@@ -262,7 +266,7 @@ export default function AdminDashboard() {
         <header className="flex flex-wrap justify-between gap-4 items-center">
           <div>
             <p className="text-[10px] text-amber-400">
-              MAYSA COSMETIC ? {user.role}
+              MAYSA COSMETIC · {user.role}
             </p>
             <h1 className="font-serif text-3xl mt-2">{view}</h1>
           </div>
@@ -721,53 +725,7 @@ export default function AdminDashboard() {
               </>
             )}
             {view === "Media" && (
-              <>
-                <MediaUpload onDone={load} />
-                <Table
-                  records={data.media || []}
-                  columns={[
-                    "original_name",
-                    "mime_type",
-                    "byte_size",
-                    "visibility",
-                    "status",
-                    "alt",
-                  ]}
-                  action={(r) => (
-                    <>
-                      <a
-                        className={button}
-                        href={"/media/" + r.id}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Preview
-                      </a>
-                      <button
-                        className={button}
-                        onClick={() =>
-                          edit("Alternative text", [f("alt")], r, (b) =>
-                            send("/admin/media/" + r.id, b, "PUT"),
-                          )
-                        }
-                      >
-                        Alt text
-                      </button>
-                      <button
-                        className={button}
-                        onClick={() =>
-                          confirm("Archive unused media?") &&
-                          void run(() =>
-                            api("/admin/media/" + r.id, { method: "DELETE" }),
-                          )
-                        }
-                      >
-                        Archive
-                      </button>
-                    </>
-                  )}
-                />
-              </>
+              <MediaLibrary media={data.media || []} onDone={load} />
             )}
             {view === "Content" && (
               <ContentTools data={data} edit={edit} run={run} />

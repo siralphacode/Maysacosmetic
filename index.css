@@ -2,12 +2,125 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+#root {
+  min-width: 0;
+  max-width: 100%;
+}
+img,
+video {
+  max-width: 100%;
+}
+.brand-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  color: #fff;
+}
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #b5b5b5;
+  color: white;
+  font:
+    24px Georgia,
+    serif;
+}
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.6);
+}
+.brand-name {
+  font:
+    500 14px/1.5 Arial,
+    sans-serif;
+  white-space: nowrap;
+}
+.theme-light .brand-identity {
+  color: #111113;
+}
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+#account-forms-block label {
+  font-size: 12px;
+}
+#account-forms-block button[type="submit"] {
+  min-height: 48px;
+  font-size: 14px;
+}
+.turnstile-field {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 16px 0;
+  overflow: hidden;
+}
+.turnstile-field > div {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  #root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  #root select,
+  #root textarea {
+    font-size: 16px !important;
+  }
+  #portal-root .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  #account-forms-block {
+    padding: 24px 16px;
+    min-width: 0;
+  }
+  #portal-root .auth-brand-panel {
+    padding: 24px 20px;
+  }
+  .brand-name {
+    font-size: 13px;
+  }
+  .brand-mark {
+    width: 42px;
+    height: 52px;
+  }
+  #root main {
+    min-width: 0;
+  }
+}
+
 body {
   font-family: Inter, Arial, sans-serif;
   font-weight: 300;
   letter-spacing: 0;
-  background-color: #0B0B0C;
-  color: #FFFFFF;
+  background-color: #0b0b0c;
+  color: #ffffff;
 }
 
 .theme-light {
@@ -20,20 +133,40 @@ body {
   color: #111113 !important;
 }
 
-.theme-light :where(.bg-\[\#101012\], .bg-\[\#121214\], .bg-\[\#0E0E10\], .bg-\[\#09090a\]) {
+.theme-light
+  :where(
+    .bg-\[\#101012\],
+    .bg-\[\#121214\],
+    .bg-\[\#0E0E10\],
+    .bg-\[\#09090a\]
+  ) {
   background-color: #f4f7f9 !important;
   color: #111113 !important;
 }
 
-.theme-light :where(.text-white, .text-zinc-200, .text-zinc-300, .text-slate-300) {
+.theme-light
+  :where(.text-white, .text-zinc-200, .text-zinc-300, .text-slate-300) {
   color: #111113 !important;
 }
 
-.theme-light :where(.text-muted, .text-zinc-400, .text-zinc-500, .text-slate-400, .text-slate-500) {
+.theme-light
+  :where(
+    .text-muted,
+    .text-zinc-400,
+    .text-zinc-500,
+    .text-slate-400,
+    .text-slate-500
+  ) {
   color: #5d6872 !important;
 }
 
-.theme-light :where(.border-white\/5, .border-white\/10, .border-white\/15, .border-white\/20) {
+.theme-light
+  :where(
+    .border-white\/5,
+    .border-white\/10,
+    .border-white\/15,
+    .border-white\/20
+  ) {
   border-color: rgba(15, 23, 42, 0.12) !important;
 }
 
@@ -54,11 +187,11 @@ body {
 
 .font-serif,
 .font-thin-serif {
-  font-family: Georgia, 'Times New Roman', serif !important;
+  font-family: Georgia, "Times New Roman", serif !important;
 }
 
 .font-luxury {
-  font-family: Georgia, 'Times New Roman', serif !important;
+  font-family: Georgia, "Times New Roman", serif !important;
 }
 
 .font-thin-serif {
@@ -81,7 +214,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0B0C;
+  background: #0b0b0c;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -89,6 +222,36 @@ body {
   border-radius: 10px;
 }
 
-:focus-visible{outline:2px solid #fbbf24;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
-@media print{body *{visibility:hidden}.print-document,.print-document *{visibility:visible}.print-document{position:absolute;left:0;top:0;width:100%;background:white!important;color:black!important}.print-document button{display:none}}
+:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-document,
+  .print-document * {
+    visibility: visible;
+  }
+  .print-document {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+  }
+  .print-document button {
+    display: none;
+  }
+}

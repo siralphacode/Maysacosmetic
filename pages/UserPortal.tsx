@@ -1,3 +1,4 @@
+import BrandIdentity from "../components/BrandIdentity";
 import React, { useState, useContext, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useNavigate } from "react-router-dom";
@@ -43,7 +44,6 @@ import {
   queueWelcomeEmail,
   resetPasswordWithToken,
 } from "../lib/emailService";
-
 const UserPortal: React.FC = () => {
   const { user, login, logout } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -91,11 +91,9 @@ const UserPortal: React.FC = () => {
     location.pathname === "/register" ? "register" : "login",
   );
   const [showPassword, setShowPassword] = useState<boolean>(false);
-
   // Login states
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
-
   // Register states
   const [regUsername, setRegUsername] = useState("");
   const [regEmail, setRegEmail] = useState("");
@@ -104,7 +102,6 @@ const UserPortal: React.FC = () => {
   const [regFirstName, setRegFirstName] = useState("");
   const [regLastName, setRegLastName] = useState("");
   const [regTerms, setRegTerms] = useState(false);
-
   // Forgot Password flow states
   const [isForgotPassword, setIsForgotPassword] = useState(
     /^\/(forgot|forgot-password|reset|reset-password)$/.test(location.pathname),
@@ -117,11 +114,9 @@ const UserPortal: React.FC = () => {
   const [resetPassword, setResetPassword] = useState("");
   const [resetConfirmPassword, setResetConfirmPassword] = useState("");
   const [resetMessage, setResetMessage] = useState("");
-
   // Server-backed account form status
   const [formError, setFormError] = useState<string | null>(null);
   const [formSuccess, setFormSuccess] = useState<string | null>(null);
-
   // Address editing states
   const [shippingRecipient, setShippingRecipient] = useState(
     user?.shippingAddress?.fullName || user?.name || "",
@@ -142,7 +137,6 @@ const UserPortal: React.FC = () => {
     user?.shippingAddress?.phone || "",
   );
   const [addressSaved, setAddressSaved] = useState(false);
-
   useEffect(() => {
     setShippingRecipient(user?.shippingAddress?.fullName || user?.name || "");
     setShippingStreet(user?.shippingAddress?.line1 || "");
@@ -151,25 +145,22 @@ const UserPortal: React.FC = () => {
     setShippingZip(user?.shippingAddress?.postcode || "");
     setShippingPhone(user?.shippingAddress?.phone || "");
   }, [user?.id, user?.shippingAddress, user?.name]);
-
   const handleLangToggle = () => {
     // English interface retained.
     setFormError(null);
     setFormSuccess(null);
   };
-
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
     if (!loginEmail || !loginPassword) {
-      setFormError(isFarsi ? "" : "Please fill in all fields.");
+      setFormError("Please fill in all fields.");
       return;
     }
     if (loginPassword.length < 12) {
-      setFormError(isFarsi ? "" : "Password must be at least 12 characters.");
+      setFormError("Password must be at least 12 characters.");
       return;
     }
-
     if (surface() !== "auth") {
       signIn("/portal");
       return;
@@ -189,10 +180,8 @@ const UserPortal: React.FC = () => {
       );
       return;
     }
-
     login(account);
   };
-
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -203,7 +192,7 @@ const UserPortal: React.FC = () => {
       !regFirstName ||
       !regLastName
     ) {
-      setFormError(isFarsi ? "" : "Please complete all required fields.");
+      setFormError("Please complete all required fields.");
       return;
     }
     if (regUsername.trim().length < 3) {
@@ -211,14 +200,13 @@ const UserPortal: React.FC = () => {
       return;
     }
     if (regPassword !== regConfirmPassword) {
-      setFormError(isFarsi ? "" : "Passwords do not match.");
+      setFormError("Passwords do not match.");
       return;
     }
     if (!regTerms) {
-      setFormError(isFarsi ? "" : "Please accept terms and conditions.");
+      setFormError("Please accept terms and conditions.");
       return;
     }
-
     if (surface() !== "auth") {
       signIn("/portal");
       return;
@@ -231,7 +219,6 @@ const UserPortal: React.FC = () => {
         password: regPassword,
         turnstileToken: challenge,
       });
-
       setServiceMessage(
         result.verificationEmailSent
           ? "Check your inbox to verify your email."
@@ -244,7 +231,6 @@ const UserPortal: React.FC = () => {
       setChallengeVersion((v) => v + 1);
     }
   };
-
   const handleForgotSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!forgotEmail) return;
@@ -258,7 +244,6 @@ const UserPortal: React.FC = () => {
       setChallengeVersion((v) => v + 1);
     }
   };
-
   const handleResetPasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setResetMessage("");
@@ -301,7 +286,6 @@ const UserPortal: React.FC = () => {
       setResetConfirmPassword("");
     }
   };
-
   const handleSaveAddress = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -325,7 +309,6 @@ const UserPortal: React.FC = () => {
       setFormError((error as Error).message);
     }
   };
-
   const userOrders = user?.id
     ? getOrdersForUser(user.id).map((order) => ({
         id: order.id,
@@ -366,12 +349,11 @@ const UserPortal: React.FC = () => {
       desc: `Order ${order.id} saved with tracking ${order.tracking}`,
     })),
   ];
-
   if (user && surface() === "auth" && !isForgotPassword)
     return (
       <div className="min-h-screen bg-[#0B0B0C] text-white flex items-center justify-center p-8">
         <section className="max-w-md rounded-[36px] bg-[#101012] border border-white/10 p-10 text-center space-y-6">
-          <img src="/LOGO.png" alt="MAYSA COSMETIC" className="h-20 mx-auto" />
+          <BrandIdentity />
           <h1 className="font-serif text-3xl">Your secure Maysa account</h1>
           <p className="text-sm text-zinc-400">
             Signed in as {user.email}.{" "}
@@ -418,7 +400,7 @@ const UserPortal: React.FC = () => {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center p-8">
         <div className="max-w-md rounded-[36px] bg-[#101012] border border-white/10 p-10 text-center space-y-6">
-          <img src="/LOGO.png" className="h-20 mx-auto" alt="MAYSA COSMETIC" />
+          <BrandIdentity />
           <h1 className="font-serif text-3xl">Your Maysa account</h1>
           <p className="text-sm text-zinc-400">
             Sign in or create an account through our secure authentication
@@ -451,9 +433,6 @@ const UserPortal: React.FC = () => {
           >
             Continue to secure sign in
           </button>
-        )}
-        {surface() === "auth" && !user && (
-          <Turnstile onToken={setChallenge} resetKey={challengeVersion} />
         )}{" "}
         {user && surface() === "store" && <AccountTools />}
       </div>
@@ -477,61 +456,14 @@ const UserPortal: React.FC = () => {
               className="max-w-5xl mx-auto bg-black/40 border border-white/5 rounded-[46px] overflow-hidden shadow-2xl mt-8"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                {/* Left side / Hero representation of Maysa luxury crafting */}
-                <div className="lg:col-span-5 bg-gradient-to-b from-[#111112] to-black p-12 flex flex-col justify-between relative border-r border-white/5">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center mix-blend-luminosity opacity-[0.22] pointer-events-none transition-all hover:opacity-40"
-                    style={{
-                      backgroundImage:
-                        'url("https://maysacosmetic.uk/wp-content/uploads/2026/02/image_2025-06-23_16-50-12-1.png")',
-                    }}
-                  />
-
-                  <div className="space-y-6 relative z-10">
-                    <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full">
-                      <Crown className="w-3.5 h-3.5 text-white animate-pulse" />
-                      <span className="text-[9px] uppercase tracking-widest text-[#D1D1D4] font-medium font-mono">
-                        MAYSA HANDMADE
-                      </span>
-                    </div>
-
-                    <div className="space-y-3">
-                      <h3 className="text-2xl font-medium uppercase tracking-tight font-serif italic">
-                        {isFarsi ? "" : "The House of Eastern Velvet"}
-                      </h3>
-                      <p className="text-xs text-slate-400 leading-relaxed">
-                        {isFarsi
-                          ? ""
-                          : "Discover highly curated cosmetics storage, gold monograms, and certified VIP collection tracks."}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Real Bag Detail Frame */}
-                  <div className="bg-black/80 backdrop-blur-md rounded-2xl p-5 border border-white/10 relative z-10 space-y-3 mt-12 lg:mt-0">
-                    <div className="flex items-center gap-3">
-                      <img
-                        src="https://maysacosmetic.uk/wp-content/uploads/2026/02/image_2025-06-23_16-50-12-1.png"
-                        className="w-12 h-12 rounded-xl object-cover border border-white/10"
-                        alt="Cosmetic Bag Specimen"
-                      />
-                      <div>
-                        <p className="text-[9.5px] font-medium uppercase tracking-wider text-white">
-                          MAYSAVELVETв„ў
-                        </p>
-                        <p className="text-[8.5px] uppercase tracking-widest text-slate-400 font-mono">
-                          London-Persia Collection
-                        </p>
-                      </div>
-                    </div>
-                    <div className="text-[9.5px] font-serif text-slate-300 italic leading-relaxed pt-1.5 border-t border-white/5">
-                      {isFarsi
-                        ? ""
-                        : '"Stitched by master tailors to yield exact dimensional ratios and absolute luxury lifespan."'}
-                    </div>
-                  </div>
-                </div>
-
+                <aside className="auth-brand-panel lg:col-span-5 bg-gradient-to-b from-[#111112] to-black p-8 md:p-12 space-y-6 border-b lg:border-b-0 lg:border-r border-white/10">
+                  <BrandIdentity />
+                  <h1 className="font-serif text-3xl">Your MAYSA account</h1>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Sign in or create an account to manage your orders and saved
+                    addresses.
+                  </p>
+                </aside>
                 {/* Right side / Fields Container */}
                 <div
                   className="lg:col-span-7 p-10 md:p-14 flex flex-col justify-center space-y-8"
@@ -554,15 +486,15 @@ const UserPortal: React.FC = () => {
                             onClick={() => setIsForgotPassword(false)}
                             className="text-[10px] uppercase tracking-wider text-muted hover:text-white flex items-center gap-1.5 font-medium"
                           >
-                            в†ђ {isFarsi ? "" : "Back to Login"}
+                            {"Back to Login"}
                           </button>
                           <h2 className="text-2xl font-medium uppercase tracking-tight font-serif mt-3 text-white">
-                            {isFarsi ? "" : "Lost Password Recovery"}
+                            {"Lost Password Recovery"}
                           </h2>
                           <p className="text-[11px] text-slate-400 leading-normal">
-                            {isFarsi
-                              ? ""
-                              : "Lost your password? Please enter your email address. You will receive a link to create a new password."}
+                            {
+                              "Lost your password? Please enter your email address. You will receive a link to create a new password."
+                            }
                           </p>
                         </div>
 
@@ -573,7 +505,7 @@ const UserPortal: React.FC = () => {
                         >
                           <div className="space-y-2">
                             <label className="text-[10px] uppercase tracking-widest font-medium text-slate-400 block">
-                              {isFarsi ? "" : "Your Email"}
+                              {"Your Email"}
                             </label>
                             <div className="relative">
                               <span className="absolute inset-y-0 left-5 flex items-center text-slate-400">
@@ -586,17 +518,21 @@ const UserPortal: React.FC = () => {
                                 required
                                 value={forgotEmail}
                                 onChange={(e) => setForgotEmail(e.target.value)}
-                                placeholder="elena@domain.com"
+                                placeholder=""
                                 className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl pl-12 pr-5 py-4 text-xs font-normal tracking-wider text-white focus:border-white outline-none transition-all"
                               />
                             </div>
                           </div>
 
+                          <Turnstile
+                            onToken={setChallenge}
+                            resetKey={challengeVersion}
+                          />
                           <button
                             type="submit"
                             className="w-full bg-white text-black py-4.5 rounded-full text-[10px] font-medium tracking-[0.2em] uppercase hover:bg-slate-200 transition-all flex items-center justify-center gap-2 shadow-xl"
                           >
-                            {isFarsi ? "" : "Email Reset Code"}
+                            {"Email Reset Code"}
                           </button>
                         </form>
 
@@ -683,7 +619,7 @@ const UserPortal: React.FC = () => {
                                 : "text-slate-400 hover:text-slate-200"
                             }`}
                           >
-                            {isFarsi ? "" : "Sign In"}
+                            {"Sign In"}
                             {loginTab === "login" && (
                               <motion.div
                                 layoutId="auth-tab-decor"
@@ -703,7 +639,7 @@ const UserPortal: React.FC = () => {
                                 : "text-slate-400 hover:text-slate-200"
                             }`}
                           >
-                            {isFarsi ? "" : "Register / Create Account"}
+                            {"Register / Create Account"}
                             {loginTab === "register" && (
                               <motion.div
                                 layoutId="auth-tab-decor"
@@ -734,7 +670,7 @@ const UserPortal: React.FC = () => {
                             >
                               <div className="space-y-2">
                                 <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
-                                  {isFarsi ? "" : "Username or Email Address *"}
+                                  {"Username or Email Address *"}
                                 </label>
                                 <div className="relative">
                                   <span className="absolute inset-y-0 left-5 flex items-center text-slate-400">
@@ -749,9 +685,7 @@ const UserPortal: React.FC = () => {
                                     onChange={(e) =>
                                       setLoginEmail(e.target.value)
                                     }
-                                    placeholder={
-                                      isFarsi ? "" : "info@maysacosmetic.uk"
-                                    }
+                                    placeholder={""}
                                     className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl pl-12 pr-5 py-4 text-xs font-normal tracking-wider focus:border-white outline-none transition-all text-white"
                                   />
                                 </div>
@@ -760,14 +694,14 @@ const UserPortal: React.FC = () => {
                               <div className="space-y-2">
                                 <div className="flex justify-between items-center">
                                   <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90]">
-                                    {isFarsi ? "" : "Password *"}
+                                    {"Password *"}
                                   </label>
                                   <button
                                     type="button"
                                     onClick={() => setIsForgotPassword(true)}
                                     className="text-[9.5px] tracking-wide text-white/80 hover:text-white font-normal uppercase transition-colors"
                                   >
-                                    {isFarsi ? "" : "Forgot Password?"}
+                                    {"Forgot Password?"}
                                   </button>
                                 </div>
                                 <div className="relative">
@@ -802,23 +736,15 @@ const UserPortal: React.FC = () => {
                                 </div>
                               </div>
 
-                              <div className="flex items-center justify-between pt-2">
-                                <label className="flex items-center gap-2.5 cursor-pointer text-[10px] text-slate-400 font-normal uppercase tracking-wider select-none">
-                                  <input
-                                    type="checkbox"
-                                    name="remember"
-                                    autoComplete="off"
-                                    className="accent-white cursor-pointer"
-                                  />
-                                  <span>{isFarsi ? "" : "Remember Me"}</span>
-                                </label>
-                              </div>
-
+                              <Turnstile
+                                onToken={setChallenge}
+                                resetKey={challengeVersion}
+                              />
                               <button
                                 type="submit"
                                 className="w-full bg-white text-black py-4.5 rounded-full text-[10.5px] font-medium tracking-[0.25em] uppercase hover:bg-slate-200 transition-all flex items-center justify-center gap-2 active:scale-95 shadow-xl font-mono"
                               >
-                                {isFarsi ? "" : "Sign In Now"}
+                                {"Sign In Now"}
                               </button>
                             </motion.form>
                           ) : (
@@ -845,7 +771,7 @@ const UserPortal: React.FC = () => {
                                   onChange={(e) =>
                                     setRegUsername(e.target.value)
                                   }
-                                  placeholder="e.g. maysa_customer"
+                                  placeholder=""
                                   className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-5 py-3.5 text-xs font-normal focus:border-white outline-none text-white"
                                 />
                               </div>
@@ -853,7 +779,7 @@ const UserPortal: React.FC = () => {
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
                                   <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
-                                    {isFarsi ? "" : "First Name *"}
+                                    {"First Name *"}
                                   </label>
                                   <input
                                     type="text"
@@ -864,13 +790,13 @@ const UserPortal: React.FC = () => {
                                     onChange={(e) =>
                                       setRegFirstName(e.target.value)
                                     }
-                                    placeholder={isFarsi ? "" : "e.g. Mahya"}
+                                    placeholder={""}
                                     className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-5 py-3.5 text-xs font-normal focus:border-white outline-none text-white"
                                   />
                                 </div>
                                 <div className="space-y-1.5">
                                   <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
-                                    {isFarsi ? "" : "Last Name *"}
+                                    {"Last Name *"}
                                   </label>
                                   <input
                                     type="text"
@@ -881,7 +807,7 @@ const UserPortal: React.FC = () => {
                                     onChange={(e) =>
                                       setRegLastName(e.target.value)
                                     }
-                                    placeholder={isFarsi ? "" : "e.g. Maysa"}
+                                    placeholder={""}
                                     className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-5 py-3.5 text-xs font-normal focus:border-white outline-none text-white"
                                   />
                                 </div>
@@ -889,7 +815,7 @@ const UserPortal: React.FC = () => {
 
                               <div className="space-y-1.5">
                                 <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
-                                  {isFarsi ? "" : "Email Address *"}
+                                  {"Email Address *"}
                                 </label>
                                 <div className="relative">
                                   <span className="absolute inset-y-0 left-5 flex items-center text-slate-400">
@@ -904,7 +830,7 @@ const UserPortal: React.FC = () => {
                                     onChange={(e) =>
                                       setRegEmail(e.target.value)
                                     }
-                                    placeholder="your-email@domain.com"
+                                    placeholder=""
                                     className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl pl-12 pr-5 py-3.5 text-xs font-normal tracking-wider focus:border-white outline-none text-white"
                                   />
                                 </div>
@@ -913,7 +839,7 @@ const UserPortal: React.FC = () => {
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
                                   <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
-                                    {isFarsi ? "" : "Create Password *"}
+                                    {"Create Password *"}
                                   </label>
                                   <input
                                     type="password"
@@ -930,7 +856,7 @@ const UserPortal: React.FC = () => {
                                 </div>
                                 <div className="space-y-1.5">
                                   <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
-                                    {isFarsi ? "" : "Confirm Password *"}
+                                    {"Confirm Password *"}
                                   </label>
                                   <input
                                     type="password"
@@ -958,18 +884,22 @@ const UserPortal: React.FC = () => {
                                     className="accent-white cursor-pointer mt-1"
                                   />
                                   <span>
-                                    {isFarsi
-                                      ? ""
-                                      : "I accept the general Terms of Service and luxury return policies of Maysa Cosmetic."}
+                                    {
+                                      "I agree to the Terms and Conditions and Privacy Policy."
+                                    }
                                   </span>
                                 </label>
                               </div>
 
+                              <Turnstile
+                                onToken={setChallenge}
+                                resetKey={challengeVersion}
+                              />
                               <button
                                 type="submit"
                                 className="w-full bg-white text-black py-4 rounded-full text-[10.5px] font-medium tracking-[0.25em] uppercase hover:bg-slate-200 transition-all flex items-center justify-center gap-2 active:scale-95 shadow-xl pt-4"
                               >
-                                {isFarsi ? "" : "Create Account"}
+                                {"Create Account"}
                               </button>
                             </motion.form>
                           )}
@@ -1014,7 +944,7 @@ const UserPortal: React.FC = () => {
                       onClick={logout}
                       className="text-[9px] font-medium uppercase tracking-widest text-rose-400 hover:text-rose-300 transition-colors bg-white/5 px-6 py-2 rounded-full border border-white/5"
                     >
-                      {isFarsi ? "" : "Terminate Secure Session"}
+                      {"Terminate Secure Session"}
                     </button>
                   </div>
                 </div>
@@ -1038,7 +968,6 @@ const UserPortal: React.FC = () => {
                       Affiliate: Share2,
                     };
                     const IconComp = icons[tab];
-
                     const labelsFa = {
                       Overview: "",
                       Orders: "",
@@ -1046,7 +975,6 @@ const UserPortal: React.FC = () => {
                       Payments: "",
                       Affiliate: "",
                     };
-
                     return (
                       <button
                         key={tab}
@@ -1063,7 +991,7 @@ const UserPortal: React.FC = () => {
                       >
                         <span className="flex items-center gap-3">
                           <IconComp className="w-3.5 h-3.5" />
-                          {isFarsi ? labelsFa[tab] : tab}
+                          {tab}
                         </span>
                         <ChevronRight className="w-3.5 h-3.5 text-current" />
                       </button>
@@ -1078,20 +1006,10 @@ const UserPortal: React.FC = () => {
                 <header className="flex justify-between items-end border-b border-white/5 pb-6">
                   <div className="space-y-1">
                     <p className="text-[9px] uppercase tracking-[0.25em] text-white font-normal">
-                      {isFarsi ? "" : "AUTHORIZED MAYSA PROFILE"}
+                      {"AUTHORIZED MAYSA PROFILE"}
                     </p>
                     <h1 className="text-3xl font-medium uppercase tracking-tight italic font-serif">
-                      {isFarsi
-                        ? activeTab === "Overview"
-                          ? ""
-                          : activeTab === "Orders"
-                            ? ""
-                            : activeTab === "Addresses"
-                              ? ""
-                              : activeTab === "Affiliate"
-                                ? ""
-                                : ""
-                        : activeTab}
+                      {activeTab}
                     </h1>
                   </div>
                   <Zap className="w-5 h-5 text-white animate-pulse" />
@@ -1117,14 +1035,14 @@ const UserPortal: React.FC = () => {
                             <Crown className="w-4 h-4" />
                           </div>
                           <p className="text-[10px] uppercase tracking-widest font-medium text-slate-400">
-                            {isFarsi ? "" : "Email verification"}
+                            {"Email verification"}
                           </p>
                           <p className="text-4xl font-normal tracking-tight text-white">
                             {user.emailVerified ? "Verified" : "Pending"}{" "}
                             <span className="text-xs text-white font-normal font-mono"></span>
                           </p>
                           <p className="text-[9.5px] text-slate-400 font-normal uppercase">
-                            {isFarsi ? "" : "Required before checkout"}
+                            {"Required before checkout"}
                           </p>
                         </div>
 
@@ -1133,7 +1051,7 @@ const UserPortal: React.FC = () => {
                             <Package className="w-4 h-4" />
                           </div>
                           <p className="text-[10px] uppercase tracking-widest font-medium text-slate-400">
-                            {isFarsi ? "" : "Handcrafted Bags Orders"}
+                            {"Handcrafted Bags Orders"}
                           </p>
                           <p className="text-4xl font-normal tracking-tight text-white">
                             {userOrders.length}{" "}
@@ -1142,7 +1060,7 @@ const UserPortal: React.FC = () => {
                             </span>
                           </p>
                           <p className="text-[9.5px] text-slate-400 font-normal uppercase">
-                            {isFarsi ? "" : "Real orders from your account"}
+                            {"Real orders from your account"}
                           </p>
                         </div>
 
@@ -1151,13 +1069,13 @@ const UserPortal: React.FC = () => {
                             <ShieldCheck className="w-4 h-4" />
                           </div>
                           <p className="text-[10px] uppercase tracking-widest font-medium text-slate-400">
-                            {isFarsi ? "" : "Account Status"}
+                            {"Account Status"}
                           </p>
                           <p className="text-2xl font-medium tracking-tight text-white uppercase italic font-serif">
-                            {isFarsi ? "" : "Active"}
+                            {"Active"}
                           </p>
                           <p className="text-[9.5px] text-slate-400 font-normal uppercase">
-                            {isFarsi ? "" : "Registered account // Active"}
+                            {"Registered account // Active"}
                           </p>
                         </div>
                       </div>
@@ -1167,44 +1085,25 @@ const UserPortal: React.FC = () => {
                         <div className="flex items-center gap-3">
                           <CheckCircle2 className="w-6 h-6 text-white" />
                           <h3 className="text-lg font-medium uppercase tracking-tight font-serif text-white">
-                            {isFarsi
-                              ? `ШЇШ±Щ€ШЇШЊ ШіШ±Ъ©Ш§Ш± Ш®Ш§Щ†Щ… ${user.name} Ш®Щ€Шґ ШўЩ…ШЇЫЊШЇ.`
-                              : `Welcome Back, ${user.name}`}
+                            {`Welcome Back, ${user.name}`}
                           </h3>
                         </div>
                         <p className="text-xs text-slate-300 leading-relaxed max-w-3xl">
-                          {isFarsi ? (
-                            <>
-                              ШґЩ…Ш§ Щ€Ш§Ш±ШЇ **ЩѕЩ€Ш±ШЄШ§Щ„ Ш§Ш®ШЄШµШ§ШµЫЊ Щ€
-                              ЩѕЩ†Щ„ Ъ©Ш§Ш±ШЁШ±ЫЊ Ш®Ш±ЫЊШЇШ§Ш±Ш§Щ† Щ…Ш§ЫЊШіШ§**
-                              ШґШЇЩ‡вЂЊШ§ЫЊШЇ. Ш§ЫЊЩ†Ш¬Ш§ Щ…ЫЊвЂЊШЄЩ€Ш§Щ†ЫЊШЇ
-                              ШўШ®Ш±ЫЊЩ† Щ€Ш¶Ш№ЫЊШЄ ШЇЩ€Ш®ШЄШЊ
-                              ЫЊШ±Ш§Щ‚вЂЊШўЩ„Ш§ШЄШЊ ШўШіШЄШ± ШЇЩ€ШІЫЊ Щ€
-                              Ш¬Ш§ШЁШ¬Ш§ЫЊЫЊ ШЁЫЊЩ†вЂЊШ§Щ„Щ…Щ„Щ„ЫЊ
-                              Ъ©ЫЊЩЃвЂЊЩ‡Ш§ЫЊ Щ…ШіШ§ЩЃШ±ШЄЫЊ Щ€ ШЁЫЊЩ€ШЄЫЊ
-                              ШіЩЃШ§Ш±ШґЫЊ Ш®Щ€ШЇ Ш±Ш§ Ш±ШµШЇ Ъ©Щ†ЫЊШЇ. Ш§ШІ
-                              Ш·Ш±ЫЊЩ‚ Ъ†ШЄ Ъ©Ш§Щ†ШіЫЊШ¬Ш±ЫЊ ЩЃШ№Ш§Щ„ ШЇШ±
-                              ЪЇЩ€ШґЩ‡ ШЄШµЩ€ЫЊШ±ШЊ Щ‡Ш± Щ„Ш­ШёЩ‡
-                              Щ…ЫЊвЂЊШЄЩ€Ш§Щ†ЫЊШЇ ШЇШ±Ш®Щ€Ш§ШіШЄ
-                              ШґШ®ШµЫЊвЂЊШіШ§ШІЫЊ ЩЃЩ„ШІ ШіШ±ШІЫЊЩѕ ЫЊШ§
-                              Ш­Ъ©Ш§Ъ© Щ„ЫЊШІШ±ЫЊ Ш±Ш§ ШЁШ§ Щ‡Щ…Ъ©Ш§Ш±Ш§Щ† Щ…Ш§
-                              ШЇШ± Щ„Щ†ШЇЩ† Щ…Ш·Ш±Ш­ ЩЃШ±Щ…Ш§ЫЊЫЊШЇ.
-                            </>
-                          ) : (
+                          {
                             <>
                               You are viewing the Maysa profile connected to
                               your signed-in account. Orders, address details,
                               and affiliate settings are saved securely for your
                               account.
                             </>
-                          )}
+                          }
                         </p>
                       </div>
 
                       {/* Historical Activity Logs */}
                       <div className="space-y-4">
                         <h4 className="text-xs font-medium uppercase tracking-widest text-slate-400">
-                          {isFarsi ? "" : "Dynamic Security & Log Handshakes"}
+                          {"Dynamic Security & Log Handshakes"}
                         </h4>
                         <div className="bg-[#101012] border border-white/5 rounded-3xl overflow-hidden divide-y divide-white/5">
                           {(activityLogs.length
@@ -1275,6 +1174,7 @@ const UserPortal: React.FC = () => {
                             <div className="md:col-span-6 space-y-3">
                               <span className="text-[10px] bg-white/5 text-slate-400 px-3 py-1 rounded-full border border-white/10 font-mono">
                                 ID: {order.id} // {order.date}
+                                // {order.date}
                               </span>
 
                               <h3 className="text-base font-medium uppercase tracking-tight text-white font-serif">
@@ -1287,7 +1187,7 @@ const UserPortal: React.FC = () => {
                               <div className="flex gap-4 pt-1">
                                 <div className="text-[10px]">
                                   <span className="text-slate-400 uppercase block font-medium">
-                                    {isFarsi ? "" : "Subtotal Value"}
+                                    {"Subtotal Value"}
                                   </span>
                                   <span className="font-mono font-medium text-white text-xs">
                                     {order.price}
@@ -1295,7 +1195,7 @@ const UserPortal: React.FC = () => {
                                 </div>
                                 <div className="text-[10px] border-l border-white/10 pl-4">
                                   <span className="text-slate-400 uppercase block font-medium">
-                                    {isFarsi ? "" : "Dispatch Tracking No"}
+                                    {"Dispatch Tracking No"}
                                   </span>
                                   <span className="font-mono font-medium text-white text-xs flex items-center gap-1">
                                     {order.tracking}
@@ -1335,14 +1235,12 @@ const UserPortal: React.FC = () => {
                     >
                       <div className="space-y-1">
                         <h3 className="text-lg font-medium uppercase tracking-tight text-white font-serif">
-                          {isFarsi
-                            ? ""
-                            : "Maysa Luxury Dispatch Address Details"}
+                          {"Maysa Luxury Dispatch Address Details"}
                         </h3>
                         <p className="text-xs text-slate-400 leading-normal">
-                          {isFarsi
-                            ? ""
-                            : "Modify your core registered country profile and postal courier hub parameters for correct safe delivery."}
+                          {
+                            "Modify your core registered country profile and postal courier hub parameters for correct safe delivery."
+                          }
                         </p>
                       </div>
 
@@ -1354,11 +1252,7 @@ const UserPortal: React.FC = () => {
                       {addressSaved && (
                         <div className="p-4 bg-white/10 border border-white/30 rounded-2xl flex items-center gap-3 text-white text-[10.5px] font-normal animate-pulse">
                           <CheckCircle2 className="w-4 h-4 text-white flex-shrink-0" />
-                          <span>
-                            {isFarsi
-                              ? ""
-                              : "Your delivery address has been saved."}
-                          </span>
+                          <span>{"Your delivery address has been saved."}</span>
                         </div>
                       )}
 
@@ -1366,7 +1260,7 @@ const UserPortal: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <label className="text-[9.5px] uppercase tracking-widest font-medium text-slate-400 block">
-                              {isFarsi ? "" : "Recipient Full Name *"}
+                              {"Recipient Full Name *"}
                             </label>
                             <input
                               type="text"
@@ -1381,9 +1275,7 @@ const UserPortal: React.FC = () => {
 
                           <div className="space-y-2">
                             <label className="text-[9.5px] uppercase tracking-widest font-medium text-slate-400 block">
-                              {isFarsi
-                                ? ""
-                                : "Street Line & Monogram Address *"}
+                              {"Street Line & Monogram Address *"}
                             </label>
                             <input
                               type="text"
@@ -1400,7 +1292,7 @@ const UserPortal: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <label className="text-[9.5px] uppercase tracking-widest font-medium text-slate-400 block">
-                              {isFarsi ? "" : "Destined City *"}
+                              {"Destined City *"}
                             </label>
                             <input
                               type="text"
@@ -1413,7 +1305,7 @@ const UserPortal: React.FC = () => {
 
                           <div className="space-y-2">
                             <label className="text-[9.5px] uppercase tracking-widest font-medium text-slate-400 block">
-                              {isFarsi ? "" : "County / UK Region *"}
+                              {"County / UK Region *"}
                             </label>
                             <input
                               type="text"
@@ -1430,7 +1322,7 @@ const UserPortal: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <label className="text-[9.5px] uppercase tracking-widest font-medium text-slate-400 block">
-                              {isFarsi ? "" : "Postal Zip Code *"}
+                              {"Postal Zip Code *"}
                             </label>
                             <input
                               type="text"
@@ -1443,7 +1335,7 @@ const UserPortal: React.FC = () => {
 
                           <div className="space-y-2">
                             <label className="text-[9.5px] uppercase tracking-widest font-medium text-slate-400 block">
-                              {isFarsi ? "" : "Secure Contact Telephone *"}
+                              {"Secure Contact Telephone *"}
                             </label>
                             <input
                               type="text"
@@ -1460,7 +1352,7 @@ const UserPortal: React.FC = () => {
                           className="bg-white text-black px-10 py-4.5 rounded-full text-[10px] font-medium tracking-[0.2em] uppercase hover:bg-slate-200 transition-all flex items-center justify-center gap-2 shadow-xl"
                         >
                           <Check className="w-3.5 h-3.5" />
-                          {isFarsi ? "" : "Confirm & Persist Address"}
+                          {"Confirm & Persist Address"}
                         </button>
                       </form>
                     </motion.div>
@@ -1536,5 +1428,4 @@ const UserPortal: React.FC = () => {
     </div>
   );
 };
-
 export default UserPortal;

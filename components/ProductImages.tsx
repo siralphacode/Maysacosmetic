@@ -58,6 +58,7 @@ export default function ProductImages({
               (m: any) =>
                 m.visibility === "public" &&
                 m.status === "active" &&
+                !m.hidden &&
                 /^(image\/|video\/mp4)/.test(m.mime_type),
             ),
           );

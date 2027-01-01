@@ -71,11 +71,7 @@ export async function mediaRoutes(c: Context): Promise<Response | null> {
   const aliasPath =
     /^\/(?:assets|icons)\/.*\.(?:png|jpe?g|webp|mp4|ico|svg)$/i.test(p) ||
     /^\/(?:LOGO|paypal-button)\.png$/.test(p);
-  if (
-    aliasPath &&
-    c.host !== "auth" &&
-    ["GET", "HEAD"].includes(c.request.method)
-  ) {
+  if (aliasPath && ["GET", "HEAD"].includes(c.request.method)) {
     let decoded: string;
     try {
       decoded = decodeURIComponent(p);
@@ -98,9 +94,9 @@ export async function mediaRoutes(c: Context): Promise<Response | null> {
     return json({
       media: await rows(
         c,
-        "SELECT * FROM mc_media" +
-          (privateAccess ? "" : " WHERE visibility='public'") +
-          " ORDER BY created_at DESC LIMIT 300",
+        "SELECT m.*,o.replacement_id,COALESCE(o.hidden,0) AS hidden,o.updated_at AS override_updated_at,(SELECT COUNT(*) FROM mc_media_aliases a WHERE a.media_id=m.id) AS asset_references,(SELECT COUNT(*) FROM mc_product_images i WHERE i.media_id=m.id) AS product_references FROM mc_media m LEFT JOIN mc_media_overrides o ON o.media_id=m.id" +
+          (privateAccess ? "" : " WHERE m.visibility='public'") +
+          " ORDER BY m.created_at DESC LIMIT 1000",
       ),
     });
   }
@@ -129,6 +125,18 @@ export async function mediaRoutes(c: Context): Promise<Response | null> {
       hash,
       visibility,
     );
+    if (
+      existing?.status === "active" &&
+      (await one(
+        c,
+        "SELECT media_id FROM mc_media_overrides WHERE media_id=?",
+        existing.id,
+      ))
+    )
+      fail(
+        409,
+        "This file already has a site-wide change. Restore its original in Media before uploading it again.",
+      );
     if (existing?.status === "active")
       return json({ media: existing, deduplicated: true });
     const mid = existing?.id || id(),
@@ -181,6 +189,78 @@ export async function mediaRoutes(c: Context): Promise<Response | null> {
       201,
     );
   }
+  const usage = p.match(/^\/api\/admin\/media\/([\w-]+)\/usage$/);
+  if (usage && m === "PUT") {
+    const u = await admin(c, "media:write"),
+      b = await body(c);
+    const original = await one(
+      c,
+      "SELECT * FROM mc_media WHERE id=? AND status='active' AND visibility='public'",
+      usage[1],
+    );
+    if (!original)
+      fail(
+        404,
+        "Select active public media. Private documents cannot be changed site-wide.",
+      );
+    if (!["replace", "hide", "restore"].includes(b.action))
+      fail(422, "Choose replace, hide or restore.");
+    let replacement: string | null = null;
+    if (b.action === "replace") {
+      replacement = text(b.replacementId, "Replacement media", 80);
+      let next: string | null = replacement;
+      const visited = new Set<string>([usage[1]]);
+      while (next) {
+        if (visited.has(next) || visited.size > 32)
+          fail(422, "Circular media replacement is not allowed.");
+        visited.add(next);
+        const target = await one(
+          c,
+          "SELECT m.*,o.replacement_id,COALESCE(o.hidden,0) AS hidden FROM mc_media m LEFT JOIN mc_media_overrides o ON o.media_id=m.id WHERE m.id=?",
+          next,
+        );
+        if (
+          !target ||
+          target.visibility !== "public" ||
+          target.status !== "active" ||
+          target.hidden
+        )
+          fail(422, "Choose visible active public media.");
+        if (target.mime_type.split("/")[0] !== original.mime_type.split("/")[0])
+          fail(422, "Replace images with images and videos with videos.");
+        next = target.replacement_id;
+      }
+    }
+    if (b.action === "restore")
+      await sql(
+        c,
+        "DELETE FROM mc_media_overrides WHERE media_id=?",
+        usage[1],
+      ).run();
+    else
+      await sql(
+        c,
+        "INSERT INTO mc_media_overrides(media_id,replacement_id,hidden,updated_at,updated_by) VALUES(?,?,?,?,?) ON CONFLICT(media_id) DO UPDATE SET replacement_id=excluded.replacement_id,hidden=excluded.hidden,updated_at=excluded.updated_at,updated_by=excluded.updated_by",
+        usage[1],
+        replacement,
+        b.action === "hide" ? 1 : 0,
+        timestamp(),
+        u.id,
+      ).run();
+    await audit(
+      c,
+      u.id,
+      "MEDIA_SITE_" + b.action.toUpperCase(),
+      "media",
+      usage[1],
+      { replacementId: replacement },
+    );
+    return json({
+      ok: true,
+      message:
+        "Website media updated. Original R2 files retained for recovery.",
+    });
+  }
   const item = p.match(/^\/api\/admin\/media\/([\w-]+)$/);
   if (item && ["PUT", "DELETE"].includes(m)) {
     await admin(c, "media:write");
@@ -196,8 +276,10 @@ export async function mediaRoutes(c: Context): Promise<Response | null> {
     const u = await admin(c, "media:write");
     const references = await one(
       c,
-      "SELECT (SELECT COUNT(*) FROM mc_product_images WHERE media_id=?)+(SELECT COUNT(*) FROM mc_banners WHERE media_id=?)+(SELECT COUNT(*) FROM mc_shipments WHERE label_media_id=?)+(SELECT COUNT(*) FROM mc_generated_pdfs WHERE media_id=?) AS count",
-      ...Array(4).fill(item[1]),
+      "SELECT (SELECT COUNT(*) FROM mc_product_images WHERE media_id=?)+(SELECT COUNT(*) FROM mc_banners WHERE media_id=?)+(SELECT COUNT(*) FROM mc_shipments WHERE label_media_id=?)+(SELECT COUNT(*) FROM mc_generated_pdfs WHERE media_id=?)+(SELECT COUNT(*) FROM mc_media_aliases WHERE media_id=?)+(SELECT COUNT(*) FROM mc_media_overrides WHERE replacement_id=?)+(SELECT COUNT(*) FROM mc_content_pages WHERE content_json LIKE ?)+(SELECT COUNT(*) FROM mc_settings WHERE value LIKE ?) AS count",
+      ...Array(6).fill(item[1]),
+      "%/media/" + item[1] + "%",
+      "%/media/" + item[1] + "%",
     );
     if (references!.count)
       fail(
@@ -218,18 +300,27 @@ export async function mediaRoutes(c: Context): Promise<Response | null> {
   if (item && m === "PUT") {
     const u = await admin(c, "media:write");
     const b = await body(c);
-    await sql(
-      c,
-      "UPDATE mc_media SET alt=? WHERE id=?",
-      text(b.alt, "Alternative text", 255, false),
-      item[1],
-    ).run();
+    const alt = text(b.alt, "Alternative text", 255, false);
+    const statements = [];
+    if (b.original_name !== undefined)
+      statements.push(
+        sql(
+          c,
+          "UPDATE mc_media SET original_name=? WHERE id=?",
+          text(b.original_name, "File name", 180),
+          item[1],
+        ),
+      );
+    statements.push(
+      sql(c, "UPDATE mc_media SET alt=? WHERE id=?", alt, item[1]),
+    );
+    await c.env.DB.batch(statements);
     await audit(c, u.id, "MEDIA_ALT_UPDATED", "media", item[1]);
     return json({ ok: true });
   }
   const serve = p.match(/^\/media\/([\w-]+)$/);
   if (serve && (m === "GET" || m === "HEAD")) {
-    const meta = await one(
+    let meta = await one(
       c,
       "SELECT * FROM mc_media WHERE id=? AND status='active'",
       serve[1],
@@ -238,7 +329,40 @@ export async function mediaRoutes(c: Context): Promise<Response | null> {
     if (meta.visibility === "private") {
       await admin(c, "media:read");
       await admin(c, "customers:read");
-    } else if (c.host === "auth") fail(404, "Not found.");
+    }
+    const originalPreview = c.url.searchParams.get("original") === "1";
+    if (originalPreview) await admin(c, "media:read");
+    const seen = new Set<string>();
+    while (meta.visibility === "public" && !originalPreview) {
+      if (seen.has(meta.id) || seen.size > 32)
+        fail(409, "Invalid media replacement.");
+      seen.add(meta.id);
+      const override = await one(
+        c,
+        "SELECT * FROM mc_media_overrides WHERE media_id=?",
+        meta.id,
+      );
+      if (override?.hidden)
+        return new Response(
+          m === "HEAD"
+            ? null
+            : '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>',
+          {
+            headers: {
+              "Content-Type": "image/svg+xml",
+              "Cache-Control": "no-store",
+              "X-Maysa-Managed-Media": "1",
+            },
+          },
+        );
+      if (!override?.replacement_id) break;
+      meta = await one(
+        c,
+        "SELECT * FROM mc_media WHERE id=? AND status='active' AND visibility='public'",
+        override.replacement_id,
+      );
+      if (!meta) fail(404, "Replacement media unavailable.");
+    }
     const object = await c.env.MEDIA.get(meta.object_key);
     if (!object) fail(404, "Media not found.");
     const headers = new Headers({
@@ -246,8 +370,8 @@ export async function mediaRoutes(c: Context): Promise<Response | null> {
       "Content-Length": String(object.size),
       ETag: object.httpEtag,
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control":
-        meta.visibility === "public" ? "public, max-age=300" : "no-store",
+      "Cache-Control": "no-store",
+      "X-Maysa-Managed-Media": "1",
       "Content-Disposition":
         meta.mime_type === "application/pdf"
           ? 'attachment; filename="document.pdf"'

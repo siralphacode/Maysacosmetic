@@ -263,7 +263,9 @@ export function OrderTools({
   );
 }
 export function MediaUpload({ onDone }: { onDone: () => Promise<any> }) {
-  const [file, setFile] = useState<File | null>(null),
+  const [files, setFiles] = useState<File[]>([]),
+    [inputVersion, setInputVersion] = useState(0),
+    [busy, setBusy] = useState(false),
     [visibility, setVisibility] = useState("public"),
     [alt, setAlt] = useState(""),
     [status, setStatus] = useState("");
@@ -272,33 +274,48 @@ export function MediaUpload({ onDone }: { onDone: () => Promise<any> }) {
       className={card + " space-y-4"}
       onSubmit={async (e) => {
         e.preventDefault();
-        if (!file) return;
-        setStatus("Uploading...");
-        try {
-          await api("/admin/media", {
-            method: "POST",
-            headers: {
-              "Content-Type": file.type,
-              "X-File-Name": encodeURIComponent(file.name),
-              "X-Media-Visibility": visibility,
-              "X-Media-Alt": encodeURIComponent(alt),
-            },
-            body: file,
-          });
-          setStatus("Upload verified.");
-          setFile(null);
-          await onDone();
-        } catch (e) {
-          setStatus((e as Error).message);
-        }
+        if (!files.length || busy) return;
+        setBusy(true);
+        const failures: string[] = [];
+        let saved = 0;
+        for (const [index, file] of files.entries())
+          try {
+            setStatus(
+              `Uploading ${index + 1} of ${files.length}: ${file.name}`,
+            );
+            await api("/admin/media", {
+              method: "POST",
+              headers: {
+                "Content-Type": file.type,
+                "X-File-Name": encodeURIComponent(file.name),
+                "X-Media-Visibility": visibility,
+                "X-Media-Alt": encodeURIComponent(alt),
+              },
+              body: file,
+            });
+            saved++;
+          } catch (e) {
+            failures.push(file.name + ": " + (e as Error).message);
+          }
+        setFiles([]);
+        setInputVersion((v) => v + 1);
+        setStatus(
+          `${saved} file(s) uploaded.` +
+            (failures.length ? " Failed: " + failures.join("; ") : ""),
+        );
+        setBusy(false);
+        if (saved) await onDone();
       }}
     >
       <label className="block text-sm">
         Choose image, MP4 or private PDF
         <input
           type="file"
+          key={inputVersion}
+          multiple
+          disabled={busy}
           accept="image/png,image/jpeg,image/webp,video/mp4,application/pdf"
-          onChange={(e) => setFile(e.target.files?.[0] || null)}
+          onChange={(e) => setFiles(Array.from(e.target.files || []))}
           className="block mt-3"
         />
       </label>
@@ -316,8 +333,8 @@ export function MediaUpload({ onDone }: { onDone: () => Promise<any> }) {
         <option value="public">Public storefront media</option>
         <option value="private">Private document / label</option>
       </select>
-      <button className={button} disabled={!file}>
-        Upload
+      <button className={button} disabled={!files.length || busy}>
+        {busy ? "Uploading..." : "Upload selected files"}
       </button>
       <p role="status" className="text-sm">
         {status}

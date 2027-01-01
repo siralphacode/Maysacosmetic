@@ -1,3 +1,4 @@
+import BrandIdentity from "../components/BrandIdentity";
 import React, { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -30,15 +31,23 @@ const heroSlides = [
 
 const Landing: React.FC = () => {
   const { user } = useContext(AuthContext);
-  const { site, banners, pages } = useContext(SiteContext);
+  const { site, banners, pages, hiddenAssets = [] } = useContext(SiteContext);
   const slides: string[] = banners?.length
     ? banners.map((b: any) => b.image)
-    : heroSlides;
+    : heroSlides.filter(
+        (slide) =>
+          !hiddenAssets.includes(
+            decodeURIComponent(
+              new URL(slide, "https://maysacosmetic.uk").pathname,
+            ),
+          ),
+      );
   const homepage = pages.find((p: any) => p.slug === "homepage");
   const [activeSlide, setActiveSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const goToSlide = (index: number) =>
-    setActiveSlide((index + slides.length) % slides.length);
+  const goToSlide = (index: number) => {
+    if (slides.length) setActiveSlide((index + slides.length) % slides.length);
+  };
   const primaryNav = [
     ["Home", "/"],
     ["Products", "/shop"],
@@ -50,12 +59,14 @@ const Landing: React.FC = () => {
   ];
 
   useEffect(() => {
+    setActiveSlide(0);
+    if (slides.length < 2) return;
     const timer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % slides.length);
     }, 5500);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [slides.length]);
 
   return (
     <div className="fixed inset-0 z-[150] overflow-y-auto bg-[#232323] text-white">
@@ -79,11 +90,7 @@ const Landing: React.FC = () => {
         <div className="absolute inset-x-0 top-0 z-20 border-b border-white/10 bg-black/12 backdrop-blur-[1px]">
           <div className="mx-auto flex h-[72px] max-w-[1180px] items-center justify-between px-6">
             <Link to="/" className="flex items-center">
-              <img
-                src={site.logo || "/LOGO.png"}
-                alt="Maysa Cosmetic"
-                className="h-14 w-auto object-contain"
-              />
+              <BrandIdentity />
             </Link>
 
             <nav className="hidden items-center gap-5 text-[11px] text-white/80 xl:flex">
@@ -128,11 +135,7 @@ const Landing: React.FC = () => {
             />
             <nav className="absolute right-0 top-0 flex h-full w-[min(22rem,88vw)] flex-col gap-6 border-l border-white/10 bg-[#141414] p-7">
               <div className="flex items-center justify-between border-b border-white/10 pb-5">
-                <img
-                  src={site.logo || "/LOGO.png"}
-                  alt="Maysa Cosmetic"
-                  className="h-12 w-auto object-contain"
-                />
+                <BrandIdentity />
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
@@ -344,11 +347,7 @@ const Landing: React.FC = () => {
               About Maysa Cosmetic
             </h2>
             <Link to="/about" className="group block w-fit">
-              <img
-                src={site.logo || "/LOGO.png"}
-                alt="Maysa Cosmetic"
-                className="h-36 w-36 object-contain transition-opacity group-hover:opacity-85"
-              />
+              <BrandIdentity />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed">
               Maysa Cosmetic is a design-led brand creating original luxury

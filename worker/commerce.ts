@@ -57,6 +57,14 @@ export function address(input: any) {
     fail(422, "Enter a valid postal code.");
   return a;
 }
+async function hiddenMedia(c: Context) {
+  return (
+    await rows(
+      c,
+      "WITH RECURSIVE hidden(media_id) AS (SELECT media_id FROM mc_media_overrides WHERE hidden=1 UNION SELECT o.media_id FROM mc_media_overrides o JOIN hidden h ON o.replacement_id=h.media_id) SELECT media_id FROM hidden",
+    )
+  ).map((r) => r.media_id);
+}
 export async function products(
   c: Context,
   includeUnpublished = false,
@@ -75,8 +83,9 @@ export async function products(
   );
   const images = await rows(
     c,
-    "SELECT i.*,m.status AS media_status,m.visibility,m.mime_type FROM mc_product_images i LEFT JOIN mc_media m ON m.id=i.media_id ORDER BY i.is_primary DESC,i.position",
+    "SELECT i.*,m.status AS media_status,m.visibility,m.mime_type,COALESCE(o.hidden,0) AS media_hidden FROM mc_product_images i LEFT JOIN mc_media m ON m.id=i.media_id LEFT JOIN mc_media_overrides o ON o.media_id=i.media_id ORDER BY i.is_primary DESC,i.position",
   );
+  const hidden = new Set(await hiddenMedia(c));
   return list.map((p) => {
     const vs = variants.filter(
       (v) => v.product_id === p.id && (includeUnpublished || v.active === 1),
@@ -85,8 +94,10 @@ export async function products(
       .filter(
         (i) =>
           i.product_id === p.id &&
+          !hidden.has(i.media_id) &&
           (!i.media_id ||
             (i.media_status === "active" &&
+              !i.media_hidden &&
               (includeUnpublished || i.visibility === "public"))),
       )
       .map((i) => ({
@@ -515,23 +526,41 @@ export async function commerceRoutes(c: Context): Promise<Response | null> {
       fail(422, "Discount code unavailable.");
     return json({ discountBps: r.discount_bps, productId: r.product_id });
   }
+  if (p === "/api/branding" && m === "GET") {
+    const site = await setting(c, "site", {});
+    return json({
+      site: { logo: site.logo || "/LOGO.png", companyName: "MAYSA COSMETIC" },
+    });
+  }
   if (p === "/api/catalog" && m === "GET" && c.host === "store")
     return json({
       products: await products(c),
       categories: await rows(c, "SELECT * FROM mc_categories ORDER BY name"),
       collections: await rows(c, "SELECT * FROM mc_collections ORDER BY name"),
     });
-  if (p === "/api/site" && m === "GET" && c.host === "store")
+  if (p === "/api/site" && m === "GET" && c.host === "store") {
+    const hidden = await hiddenMedia(c);
     return json({
       site: await setting(c, "site", {}),
-      banners: await rows(
-        c,
-        "SELECT b.*,CASE WHEN b.media_id IS NOT NULL THEN ?||b.media_id ELSE b.legacy_url END AS image FROM mc_banners b WHERE active=1 ORDER BY position",
-        "/media/",
-      ),
+      hiddenAssets: hidden.length
+        ? (
+            await rows(
+              c,
+              "WITH RECURSIVE hidden(media_id) AS (SELECT media_id FROM mc_media_overrides WHERE hidden=1 UNION SELECT o.media_id FROM mc_media_overrides o JOIN hidden h ON o.replacement_id=h.media_id) SELECT a.path FROM mc_media_aliases a JOIN hidden h ON h.media_id=a.media_id",
+            )
+          ).map((r) => r.path)
+        : [],
+      banners: (
+        await rows(
+          c,
+          "SELECT b.*,CASE WHEN b.media_id IS NOT NULL THEN ?||b.media_id ELSE b.legacy_url END AS image FROM mc_banners b WHERE active=1 ORDER BY position",
+          "/media/",
+        )
+      ).filter((b) => !hidden.includes(b.media_id)),
       pages: await rows(c, "SELECT * FROM mc_content_pages WHERE published=1"),
       checkoutEnabled: await setting(c, "commerce_enabled", false),
     });
+  }
   if (p === "/api/checkout/config" && m === "GET" && c.host === "store")
     return json({
       paypalClientId: c.env.PAYPAL_CLIENT_ID || "",

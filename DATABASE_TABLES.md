@@ -1,6 +1,6 @@
-# Verified D1 tables - 2026-12-31
+# Verified D1 tables - 2027-01-01
 
-Production and preview each contain 63 tables (60 application tables). All six additive migrations have been applied to both resources. No existing table was dropped.
+Production and preview each contain 64 tables (61 application tables). All seven additive migrations have been applied to both resources. No existing table was dropped. `mc_media_overrides` stores reversible public-image replacement and removal; original R2 files remain intact.
 
 | Table | Production | Preview |
 |---|---|---|
@@ -39,6 +39,7 @@ Production and preview each contain 63 tables (60 application tables). All six a
 | `mc_manufacturers` | Present | Present |
 | `mc_media` | Present | Present |
 | `mc_media_aliases` | Present | Present |
+| `mc_media_overrides` | Present | Present |
 | `mc_news_comments` | Present | Present |
 | `mc_notifications` | Present | Present |
 | `mc_oauth_connections` | Present | Present |

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 declare global {
   interface Window {
@@ -18,7 +18,17 @@ export default function Turnstile({
 }) {
   const el = useRef<HTMLDivElement>(null);
   const callback = useRef(onToken);
+  const [size, setSize] = useState("flexible");
   callback.current = onToken;
+  useEffect(() => {
+    const update = () =>
+      setSize((el.current?.clientWidth || 300) < 300 ? "compact" : "flexible");
+    update();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(update);
+    if (el.current) observer.observe(el.current);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     let gone = false,
       widget: string | undefined;
@@ -57,6 +67,8 @@ export default function Turnstile({
         widget = window.turnstile.render(el.current, {
           sitekey: config.turnstileSiteKey,
           theme: "dark",
+          size,
+          language: "en",
           callback: (t: string) => callback.current(t),
           "expired-callback": () => callback.current(""),
           "error-callback": () => callback.current(""),
@@ -65,8 +77,13 @@ export default function Turnstile({
     void run().catch(() => callback.current(""));
     return () => {
       gone = true;
+      callback.current("");
       if (widget) window.turnstile?.remove(widget);
     };
-  }, [resetKey]);
-  return <div ref={el} aria-label="Security challenge" />;
+  }, [resetKey, size]);
+  return (
+    <div className="turnstile-field">
+      <div ref={el} aria-label="Security challenge" />
+    </div>
+  );
 }
