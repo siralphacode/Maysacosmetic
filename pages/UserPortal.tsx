@@ -87,7 +87,9 @@ const UserPortal: React.FC = () => {
   const [activeTab, setActiveTab] = useState<
     "Overview" | "Orders" | "Addresses" | "Payments" | "Affiliate"
   >("Overview");
-  const [loginTab, setLoginTab] = useState<"login" | "register">("login");
+  const [loginTab, setLoginTab] = useState<"login" | "register">(
+    location.pathname === "/register" ? "register" : "login",
+  );
   const [showPassword, setShowPassword] = useState<boolean>(false);
 
   // Login states
@@ -104,7 +106,9 @@ const UserPortal: React.FC = () => {
   const [regTerms, setRegTerms] = useState(false);
 
   // Forgot Password flow states
-  const [isForgotPassword, setIsForgotPassword] = useState(false);
+  const [isForgotPassword, setIsForgotPassword] = useState(
+    /^\/(forgot|forgot-password|reset|reset-password)$/.test(location.pathname),
+  );
   const [forgotEmail, setForgotEmail] = useState("");
   const [forgotStatus, setForgotStatus] = useState<
     "idle" | "success" | "error"
@@ -562,17 +566,6 @@ const UserPortal: React.FC = () => {
                           </p>
                         </div>
 
-                        {forgotStatus === "success" && (
-                          <div className="p-5 bg-white/10 border border-white/30 rounded-2xl flex items-center gap-3 text-white text-[11px] font-normal">
-                            <CheckCircle2 className="w-5 h-5 text-white flex-shrink-0" />
-                            <span>
-                              {isFarsi
-                                ? ""
-                                : "A reset link has been dispatched to your email address dynamically."}
-                            </span>
-                          </div>
-                        )}
-
                         <form
                           onSubmit={handleForgotSubmit}
                           className="space-y-4"
@@ -607,7 +600,11 @@ const UserPortal: React.FC = () => {
                           </button>
                         </form>
 
-                        {forgotStatus === "success" && (
+                        {(forgotStatus === "success" ||
+                          Boolean(resetCode) ||
+                          /^\/reset(?:-password)?$/.test(
+                            location.pathname,
+                          )) && (
                           <form
                             onSubmit={handleResetPasswordSubmit}
                             className="space-y-4 rounded-3xl border border-white/10 bg-black/30 p-5"

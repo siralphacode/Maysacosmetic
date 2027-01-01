@@ -1,5 +1,5 @@
 {
-  "preparedAt": "2026-12-31T12:06:44.141Z",
+  "preparedAt": "2027-01-01T10:36:11.366Z",
   "repository": "siralphacode/Maysacosmetic",
   "branch": "main",
   "pushPerformed": false,
@@ -27,8 +27,8 @@
     },
     {
       "path": "App.tsx",
-      "bytes": 49051,
-      "sha256": "b0634b6fb4663a238feb0fea7a6f881eb8a5c2ff0f5cb6b7b120937d7788682a"
+      "bytes": 50351,
+      "sha256": "9f1895a8e15fef397a6bcc3f7a1680f38d168e0c2395a0174731770f56874a36"
     },
     {
       "path": "CATALOG_VERIFICATION.csv",
@@ -101,6 +101,11 @@
       "sha256": "f4e6449920e4fd02a20cb363a14837787fff352b0cfa378e1bb2ef30495373a2"
     },
     {
+      "path": "components/HostnameRoutes.tsx",
+      "bytes": 1156,
+      "sha256": "0d64abb08ce5b9becf7ce91e904bdc0486956c1f0004a9350684fa98dbec6adc"
+    },
+    {
       "path": "components/ManagedContent.tsx",
       "bytes": 2473,
       "sha256": "c8a146f6f76d4abcbc2994e3eb01398e19a7453e5cd48a65e4dc6adedeebf50c"
@@ -152,8 +157,8 @@
     },
     {
       "path": "lib/api.ts",
-      "bytes": 1695,
-      "sha256": "527ce21a230887750821c1644b6e812329eaa1e2f1f8e818020331e928d5285e"
+      "bytes": 1663,
+      "sha256": "c8cdad70ef35da82146ae1b21e9436f2667e4a4eabd669db81850feb08e684e9"
     },
     {
       "path": "lib/auditLog.ts",
@@ -169,6 +174,11 @@
       "path": "lib/emailService.ts",
       "bytes": 548,
       "sha256": "1f07ee87a537f013208cbae1af6053a24ff86af8726efdf955db5d76c8058a9c"
+    },
+    {
+      "path": "lib/hostSurface.ts",
+      "bytes": 805,
+      "sha256": "3ed6c3c0c8bf754bc46309eba532d3364b880bb046e826e14b1627647db97d0b"
     },
     {
       "path": "lib/liveChatStore.ts",
@@ -277,8 +287,8 @@
     },
     {
       "path": "pages/UserPortal.tsx",
-      "bytes": 76287,
-      "sha256": "71ca122defff19e1dff3e3c9fb3f72bbf6b4a2e6c275141bdf783a6dac17253e"
+      "bytes": 75996,
+      "sha256": "37adac3f9fd75d72ff4462764fd7904b6e6042005e1c99d1613d3585e9d39b41"
     },
     {
       "path": "paypal-button.png",
@@ -846,6 +856,16 @@
       "sha256": "f8cf415ab2d221e04eb4833d1150067c85e3597c76f5677fce4043dcf3a52ba8"
     },
     {
+      "path": "tests/host-surface.test.ts",
+      "bytes": 910,
+      "sha256": "01b028ff2a86284acb8790b0705f7b2207e0a982f008508a0d27c62e9b237f1d"
+    },
+    {
+      "path": "tests/hostname-routes.test.ts",
+      "bytes": 1936,
+      "sha256": "93a14f36c9e07a4844582b4b47009963d4df793588d18738f3af779b382cc2c7"
+    },
+    {
       "path": "tests/media-business.test.ts",
       "bytes": 5632,
       "sha256": "da3a39052391a85b05aeee841a1c8588c3a7a85afd8fc51d2927d98602d409ee"
@@ -907,8 +927,8 @@
     },
     {
       "path": "worker/index.ts",
-      "bytes": 14072,
-      "sha256": "e44e2879cdf5ffdc14cddcb2ee0ac7caadb9326697b33a9f3a0e1d28f8f4919b"
+      "bytes": 14783,
+      "sha256": "72ce30e3bcde423d0ed76de4fac013aea1e3d6db12fd38361d1ff48e6dcc86ea"
     },
     {
       "path": "worker/mail.ts",

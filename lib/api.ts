@@ -1,3 +1,4 @@
+import { resolveSurface } from "./hostSurface";
 export async function api<T = any>(
   path: string,
   options: RequestInit = {},
@@ -36,14 +37,12 @@ export const send = <T = any>(
   headers: HeadersInit = {},
 ) => api<T>(path, { method, body: JSON.stringify(body), headers });
 export const surface = () =>
-  document
-    .querySelector('meta[name="maysa-surface"]')
-    ?.getAttribute("content") ||
-  (location.hostname.startsWith("ad.")
-    ? "admin"
-    : location.hostname.startsWith("auth.")
-      ? "auth"
-      : "store");
+  resolveSurface(
+    location.hostname,
+    document
+      .querySelector('meta[name="maysa-surface"]')
+      ?.getAttribute("content"),
+  );
 export const signIn = (next = "/portal") => {
   location.href = "/auth/start?next=" + encodeURIComponent(next);
 };

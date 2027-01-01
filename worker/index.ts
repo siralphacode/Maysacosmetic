@@ -215,6 +215,19 @@ export async function handle(request: Request, env: Env): Promise<Response> {
         }),
         c,
       );
+    if (c.host !== "store" && url.pathname === "/sw.js")
+      return secure(
+        new Response(
+          "self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('maysa-public-'))await caches.delete(key);await self.registration.unregister();})()));",
+          {
+            headers: {
+              "Content-Type": "application/javascript",
+              "Cache-Control": "no-store",
+            },
+          },
+        ),
+        c,
+      );
     if (
       allowedStatic.test(url.pathname) ||
       ["/sw.js", "/offline.html"].includes(url.pathname)
@@ -226,9 +239,16 @@ export async function handle(request: Request, env: Env): Promise<Response> {
       c.host === "admin"
         ? ["/", "/login", "/dashboard"].includes(url.pathname)
         : c.host === "auth"
-          ? ["/", "/login", "/register", "/reset", "/verify"].includes(
-              url.pathname,
-            )
+          ? [
+              "/",
+              "/login",
+              "/register",
+              "/forgot",
+              "/forgot-password",
+              "/reset",
+              "/reset-password",
+              "/verify",
+            ].includes(url.pathname)
           : [
               "/",
               "/shop",
