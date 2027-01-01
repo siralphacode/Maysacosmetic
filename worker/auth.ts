@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import { configuredOwner } from "./owner.ts";
 import type { Context } from "./types.ts";
 import {
   admin,
@@ -226,22 +227,29 @@ export async function authRoutes(c: Context): Promise<Response | null> {
     await rateLimit(c, "login-user", 5, 900, identity);
     await turnstile(c, b.turnstileToken);
     const table = c.host === "admin" ? "mc_administrators" : "mc_customers";
-    const u = await one(
-      c,
-      "SELECT * FROM " +
-        table +
-        (c.host === "admin"
-          ? " WHERE email=?"
-          : " WHERE email=? OR username=?"),
-      ...(c.host === "admin" ? [identity] : [identity, identity]),
-    );
+    const owner =
+      c.host === "admin"
+        ? await configuredOwner(c, identity, b.password)
+        : { managed: false, user: null };
+    const u = owner.managed
+      ? owner.user
+      : await one(
+          c,
+          "SELECT * FROM " +
+            table +
+            (c.host === "admin"
+              ? " WHERE email=?"
+              : " WHERE email=? OR username=?"),
+          ...(c.host === "admin" ? [identity] : [identity, identity]),
+        );
     // Constant-cost comparison also for unknown accounts.
     const hash =
       u?.password_hash ||
       "$2b$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW";
-    const valid =
-      typeof b.password === "string" &&
-      (await bcrypt.compare(b.password, hash));
+    const valid = owner.managed
+      ? Boolean(owner.user)
+      : typeof b.password === "string" &&
+        (await bcrypt.compare(b.password, hash));
     if (!u || !valid || u.status !== "active") {
       await security(c, "LOGIN_FAILED", identity);
       fail(401, "Email or password is incorrect.");

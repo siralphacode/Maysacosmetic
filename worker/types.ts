@@ -61,6 +61,8 @@ export interface Env {
   EMAIL_API_KEY?: string;
   EMAIL_FROM?: string;
   INITIAL_ADMIN_EMAIL?: string;
+  ADMIN_EMAIL?: string;
+  ADMIN_PASSWORD?: string;
 }
 export interface Context {
   request: Request;

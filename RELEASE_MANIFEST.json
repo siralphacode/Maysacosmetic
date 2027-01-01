@@ -1,5 +1,5 @@
 {
-  "preparedAt": "2027-01-01T10:36:11.366Z",
+  "preparedAt": "2027-01-01T12:20:21.481Z",
   "repository": "siralphacode/Maysacosmetic",
   "branch": "main",
   "pushPerformed": false,
@@ -7,8 +7,8 @@
   "files": [
     {
       "path": ".dev.vars.example",
-      "bytes": 349,
-      "sha256": "891d20f3afdda541f9ff0f4064a1e04aa7806ce6dd7cfdbc5609389b281a52d4"
+      "bytes": 378,
+      "sha256": "46e3f8d9aa9529eee4dcc2c9d8bd3216edeee0e3a31cb631f6f7bb36a9a76269"
     },
     {
       "path": ".env.example",
@@ -42,8 +42,8 @@
     },
     {
       "path": "DEPLOYMENT.md",
-      "bytes": 4508,
-      "sha256": "8b08ae30ff30003fc745b43fb1fcad92e1681e51ffd795ef941f442bfe3d8cc2"
+      "bytes": 6385,
+      "sha256": "2500842e096cde035c629060130c99e79f5fdfed68e9ff45a59fa78a7caa38d7"
     },
     {
       "path": "FINAL_VERIFICATION_REPORT.md",
@@ -846,6 +846,11 @@
       "sha256": "94d8b44fcf69b0419ae4f13fae586b117596fcdf8b2f5dc7efe3c6ed40a747df"
     },
     {
+      "path": "tests/configured-owner.test.ts",
+      "bytes": 5118,
+      "sha256": "dd564cd882430712082b322f16a5bb92e3ba6a0c131d937a821a21dbd1e503c8"
+    },
+    {
       "path": "tests/final-verification.test.ts",
       "bytes": 25130,
       "sha256": "37ca155f991918f340b3510583ba0487ef4e1affc87b999e80ed84e09b27c790"
@@ -902,8 +907,8 @@
     },
     {
       "path": "worker/auth.ts",
-      "bytes": 13530,
-      "sha256": "183ede03f8a2f8df93f5d2f961af048bc4eccd03d6da53673a407402ca12a290"
+      "bytes": 13837,
+      "sha256": "a2f4f23ce154ea46c2d8bf0df734c1b822cb3a01374ddc4c29f01d92c1dc3a04"
     },
     {
       "path": "worker/business.ts",
@@ -946,6 +951,11 @@
       "sha256": "359664d60ed55b369ee0824ae2dcc3fcc7fb0a111568453764e8d5b391708869"
     },
     {
+      "path": "worker/owner.ts",
+      "bytes": 2505,
+      "sha256": "8b6d112cb616065c36e0631a96eec8602185f101020da2039fd9615e8ebdd78a"
+    },
+    {
       "path": "worker/payments.ts",
       "bytes": 19028,
       "sha256": "f80371b4b9aee5eaae3650460cd5991e697a7a18360193719ff5f04cacb63736"
@@ -962,8 +972,8 @@
     },
     {
       "path": "worker/types.ts",
-      "bytes": 2155,
-      "sha256": "a6218a2371edfd9480c542d07b63c7ae45d15b99dd65cc3c19bc428f9fa06a31"
+      "bytes": 2206,
+      "sha256": "bc3efc5f4e2d55018161e66439b59c9da8b1d992e23aec76ad6d5d76e8adafdb"
     },
     {
       "path": "wrangler.jsonc",
