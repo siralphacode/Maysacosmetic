@@ -1,5 +1,5 @@
 {
-  "preparedAt": "2027-01-02T06:42:24.803Z",
+  "preparedAt": "2027-01-02T12:45:41.219Z",
   "repository": "siralphacode/Maysacosmetic",
   "branch": "main",
   "pushPerformed": false,
@@ -27,8 +27,8 @@
     },
     {
       "path": "App.tsx",
-      "bytes": 50476,
-      "sha256": "0ae37b3679d532e88804321479b562a7da60ed3241ccfd8fc7b2d8fc2ccabaa9"
+      "bytes": 51302,
+      "sha256": "c6e9cddb125b974563819f40b4c3e4e339ccc819ea79852d857f0cd8a2e8dd7e"
     },
     {
       "path": "CATALOG_VERIFICATION.csv",
@@ -87,8 +87,8 @@
     },
     {
       "path": "components/AccountTools.tsx",
-      "bytes": 10860,
-      "sha256": "19fa8ee8579ac70980789aa9dcf31ca284936a7e2eba190606f431326423a51f"
+      "bytes": 11747,
+      "sha256": "b73ce6c1513842e64470f09c885447a0da5e98ab33fa0a3ec2d80bb1c339e8c0"
     },
     {
       "path": "components/AdminShared.tsx",
@@ -101,9 +101,19 @@
       "sha256": "b0da0d5654c8e1ea683d512f7c60c0c5b5844d36be33d2d2125c6c4ab682f002"
     },
     {
+      "path": "components/AdminWorkspace.tsx",
+      "bytes": 6202,
+      "sha256": "48bf7e45737b709b7418cc252e813e482a3a55be12e6d29bc68534fc22670bea"
+    },
+    {
       "path": "components/BrandIdentity.tsx",
       "bytes": 972,
       "sha256": "3341eabe4368f3f091bc40cc8ba1a4fc4239aca988e97ad75a2d0426d5ed5f3e"
+    },
+    {
+      "path": "components/CustomerDashboard.tsx",
+      "bytes": 11659,
+      "sha256": "4537b9f26d4a81fa1124e99da825a2711d6c5089eb52abc28a998df5c35a9ff2"
     },
     {
       "path": "components/HostnameRoutes.tsx",
@@ -141,9 +151,19 @@
       "sha256": "f95601437661b66fb2bdd777834e7c3affc3b92d88bd6a7ba8a68b6d2db880ec"
     },
     {
+      "path": "components/StorefrontSurface.tsx",
+      "bytes": 336,
+      "sha256": "13e53453bb87f92114f765529162741a9cddcc67e76392f1b831144591368e86"
+    },
+    {
       "path": "components/Turnstile.tsx",
       "bytes": 2909,
       "sha256": "b5413ea3c8b14513e4d2b13152cfed5d2952150126f9c38942a3547626fc56a0"
+    },
+    {
+      "path": "components/workspace.css",
+      "bytes": 13855,
+      "sha256": "0a640dd41ec686e8eb0fb0f8d1b15ad4c8aedb8c4ecb55606929ba4fe7770eb6"
     },
     {
       "path": "data/brand-asset.json",
@@ -221,6 +241,11 @@
       "sha256": "3b2dfd179db9eb15164ec2d080350fd5bf7d73c9000c8daf940baa765ddfa8a7"
     },
     {
+      "path": "lib/workspaceNavigation.ts",
+      "bytes": 3319,
+      "sha256": "bda2f16904462f37a1d99bbb9941a6359afe7e6006c20d1a1cbb5db706440017"
+    },
+    {
       "path": "migrations/0001_commerce.sql",
       "bytes": 20005,
       "sha256": "f19d3e7eb2892c587c19dc6759a54b0fba9c65e3915a88cb12a9c86366cdbe0e"
@@ -272,13 +297,13 @@
     },
     {
       "path": "pages/AdminDashboard.tsx",
-      "bytes": 53149,
-      "sha256": "d9c8f1da0a66bd9a39956630d86f8ef692e4aad68c33d27dfb7993746b6bb2a8"
+      "bytes": 48662,
+      "sha256": "8925b0cf0b59d3d46df4dd4369c62b3a805397981d2ed3bce987558e1f51cd92"
     },
     {
       "path": "pages/AffiliatePortal.tsx",
-      "bytes": 5023,
-      "sha256": "c2762dfc9a4e26f351d2b5068d61b6183b5ac53dcbf6a436383a1c417a02d0a1"
+      "bytes": 5139,
+      "sha256": "2bad86dd5cbd444b38f92d2b164fd980cb8bf003245b6f09c21234121135498d"
     },
     {
       "path": "pages/Checkout.tsx",
@@ -317,8 +342,8 @@
     },
     {
       "path": "pages/UserPortal.tsx",
-      "bytes": 68507,
-      "sha256": "e8cfb452a969035d282f774733c6d036fef3ba2646ebdc675e22878e80a1d06c"
+      "bytes": 68639,
+      "sha256": "82c86a10ec1b10d69bdac4c8fcc87ab927306c92e39e6ccbfc8761a2dc682107"
     },
     {
       "path": "paypal-button.png",
@@ -934,6 +959,11 @@
       "path": "tests/site-media.test.ts",
       "bytes": 6172,
       "sha256": "28f20036dc1c0728aea1e14dff96584bd5f5ba0b603875b0e9f4cd241343fbd6"
+    },
+    {
+      "path": "tests/workspaces.test.ts",
+      "bytes": 6845,
+      "sha256": "e77571131815d46d08ed61c5f67fe710547763e561ed1966c13f6744be97dfea"
     },
     {
       "path": "tsconfig.json",

@@ -1,3 +1,4 @@
+import CustomerDashboard from "../components/CustomerDashboard";
 import PasswordField from "../components/PasswordField";
 import BrandIdentity from "../components/BrandIdentity";
 import React, { useState, useContext, useEffect } from "react";
@@ -342,6 +343,7 @@ const UserPortal: React.FC = () => {
       desc: `Order ${order.id} saved with tracking ${order.tracking}`,
     })),
   ];
+  if (user && surface() === "store") return <CustomerDashboard />;
   if (user && surface() === "auth" && !isForgotPassword)
     return (
       <div className="min-h-screen bg-[#0B0B0C] text-white flex items-center justify-center p-8">

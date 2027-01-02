@@ -16,13 +16,17 @@ const addressFields = [
   f("instructions", "textarea"),
   f("isDefault", "checkbox"),
 ];
-export default function AccountTools() {
+export default function AccountTools({
+  activeView,
+  refreshKey = 0,
+}: { activeView?: string; refreshKey?: number } = {}) {
   const { user, login } = useContext(AuthContext),
-    [view, setView] = useState(""),
+    [localView, setView] = useState(""),
     [data, setData] = useState<any>({}),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [editor, setEditor] = useState<any>(null);
+  const view = activeView ?? localView;
   const load = async () => {
     if (!view) return;
     const paths: Record<string, string> = {
@@ -36,7 +40,7 @@ export default function AccountTools() {
   };
   useEffect(() => {
     void load().catch((e) => setError(e.message));
-  }, [view]);
+  }, [view, refreshKey]);
   const run = async (fn: () => Promise<any>) => {
     try {
       setError("");
@@ -58,40 +62,44 @@ export default function AccountTools() {
       },
     });
   return (
-    <section className={card + " space-y-5"}>
-      <h2 className="font-serif text-xl">Account services</h2>
-      {!user?.emailVerified && (
-        <p className="text-amber-300 text-sm">
-          Your email needs verification.{" "}
-          <a className="underline" href="/auth/start?manage=1">
-            Open secure authentication
-          </a>
-        </p>
+    <section className={(activeView ? "" : card) + " space-y-5"}>
+      {!activeView && (
+        <>
+          <h2 className="font-serif text-xl">Account services</h2>
+          {!user?.emailVerified && (
+            <p className="text-amber-300 text-sm">
+              Your email needs verification.{" "}
+              <a className="underline" href="/auth/start?manage=1">
+                Open secure authentication
+              </a>
+            </p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {[
+              "Profile",
+              "Addresses",
+              "Orders",
+              "Wishlist",
+              "Notifications",
+              "Security",
+              "Privacy",
+            ].map((x) => (
+              <button
+                key={x}
+                className={button}
+                onClick={() => {
+                  setView(x);
+                  setEditor(null);
+                  setError("");
+                  setData({});
+                }}
+              >
+                {x}
+              </button>
+            ))}
+          </div>
+        </>
       )}
-      <div className="flex flex-wrap gap-2">
-        {[
-          "Profile",
-          "Addresses",
-          "Orders",
-          "Wishlist",
-          "Notifications",
-          "Security",
-          "Privacy",
-        ].map((x) => (
-          <button
-            key={x}
-            className={button}
-            onClick={() => {
-              setView(x);
-              setEditor(null);
-              setError("");
-              setData({});
-            }}
-          >
-            {x}
-          </button>
-        ))}
-      </div>
       {error && (
         <p role="alert" className="text-red-300">
           {error}
@@ -109,7 +117,7 @@ export default function AccountTools() {
           {view === "Profile" && (
             <>
               <p>
-                {data.profile?.name} ? {data.profile?.email}
+                {data.profile?.name} · {data.profile?.email}
               </p>
               <button
                 className={button}
@@ -144,8 +152,8 @@ export default function AccountTools() {
                   className="rounded-xl border border-white/10 p-4 space-y-3"
                 >
                   <p>
-                    {a.first_name} {a.last_name} ? {a.line1}, {a.city},{" "}
-                    {a.postcode} {a.is_default ? "? Default" : ""}
+                    {a.first_name} {a.last_name} · {a.line1}, {a.city},{" "}
+                    {a.postcode} {a.is_default ? "· Default" : ""}
                   </p>
                   <button
                     className={button}
@@ -186,13 +194,27 @@ export default function AccountTools() {
             </>
           )}
           {view === "Orders" &&
+            Array.isArray(data.orders) &&
+            !data.orders.length && (
+              <p className="workspace-empty">
+                No orders yet. Visit the shop to explore the collection.
+              </p>
+            )}
+          {view === "Addresses" &&
+            Array.isArray(data.addresses) &&
+            !data.addresses.length && (
+              <p className="workspace-empty">
+                No saved addresses. Add a delivery address above.
+              </p>
+            )}
+          {view === "Orders" &&
             (data.orders || []).map((o: any) => (
               <div
                 key={o.id}
                 className="rounded-xl border border-white/10 p-5 space-y-3"
               >
                 <p>
-                  {o.id} ? {o.status} ? {formatMoney(o.total_pence)}
+                  {o.id} · {o.status} · {formatMoney(o.total_pence)}
                 </p>
                 <a
                   className="underline text-xs"
@@ -204,7 +226,7 @@ export default function AccountTools() {
                 </a>
                 {o.items.map((i: any) => (
                   <p key={i.id} className="text-sm">
-                    {i.name} ? {i.quantity}
+                    {i.name} × {i.quantity}
                   </p>
                 ))}
                 {o.shipments.map((s: any) => (

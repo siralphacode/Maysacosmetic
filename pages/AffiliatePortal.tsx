@@ -1,7 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../App";
 import { api, send, signIn, formatMoney } from "../lib/api";
-export default function AffiliatePortal() {
+export default function AffiliatePortal({
+  embedded = false,
+}: { embedded?: boolean } = {}) {
   const { user } = useContext(AuthContext),
     [data, setData] = useState<any>(null),
     [coupon, setCoupon] = useState(""),
@@ -31,7 +33,11 @@ export default function AffiliatePortal() {
       .filter((s: any) => s.status === "earned")
       .reduce((n: number, s: any) => n + s.commission_pence, 0);
   return (
-    <div className="min-h-screen bg-black p-6 md:p-12">
+    <div
+      className={
+        embedded ? "affiliate-workspace" : "min-h-screen bg-black p-6 md:p-12"
+      }
+    >
       <div className="max-w-6xl mx-auto space-y-8">
         <h1 className="font-serif text-4xl">Maysa Affiliate</h1>
         <p className="text-zinc-400 text-sm">

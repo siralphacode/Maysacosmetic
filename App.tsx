@@ -1,3 +1,5 @@
+import "./components/workspace.css";
+import StorefrontSurface from "./components/StorefrontSurface";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import {
   BrowserRouter as Router,
@@ -844,312 +846,317 @@ const App: React.FC = () => {
               </Suspense>
             }
           >
-            <SeoMetaManager />
-            <div
-              className={`min-h-screen flex flex-col bg-background selection:bg-white selection:text-black ${theme === "light" ? "theme-light" : "theme-dark"}`}
-            >
-              <Header
-                user={user}
-                theme={theme}
-                onThemeToggle={() =>
-                  setTheme((current) => (current === "dark" ? "light" : "dark"))
-                }
-              />
-              {authError && (
-                <div
-                  role="alert"
-                  className="bg-amber-950 p-4 text-center text-sm"
-                >
-                  {authError}
-                </div>
-              )}
-              <main className="flex-grow">
-                <Suspense fallback={<p className="p-10">Loading?</p>}>
-                  <Routes>
-                    <Route path="/" element={<Landing />} />
-                    <Route path="/shop" element={<Shop />} />
-                    <Route path="/summer-offer" element={<SummerOffer />} />
-                    <Route path="/checkout" element={<Checkout />} />
-                    <Route path="/affiliate" element={<AffiliatePortal />} />
-                    <Route path="/portal/*" element={<UserPortal />} />
-                    <Route
-                      path="/about"
-                      element={
-                        <ManagedPage slug="about" fallback={<About />} />
-                      }
-                    />
-                    <Route path="/about-us" element={<About />} />
-                    <Route path="/news" element={<News />} />
-                    <Route path="/seo" element={<SeoGuide />} />
-                    <Route
-                      path="/maysa-cosmetic-seo-guide"
-                      element={<SeoGuide />}
-                    />
-                    <Route
-                      path="/maysacosmetic-uk-maysa-velvet-makeup-bags"
-                      element={<News />}
-                    />
-                    <Route path="/open-house-makeup-bag" element={<News />} />
-                    <Route
-                      path="/international-shipping-maysa"
-                      element={<News />}
-                    />
-                    <Route path="/mirror-cosmetic-bags" element={<News />} />
-                    <Route
-                      path="/terms-and-conditions"
-                      element={
-                        <ManagedPage
-                          slug={window.location.pathname.slice(1)}
-                          fallback={<Policies />}
-                        />
-                      }
-                    />
-                    <Route path="/return-policy" element={<Policies />} />
-                    <Route path="/products/:slug" element={<Shop />} />
-                    <Route path="/news/:slug" element={<News />} />
-                    <Route
-                      path="/privacy-policy"
-                      element={<ManagedPage slug="privacy-policy" />}
-                    />
-                    <Route
-                      path="*"
-                      element={
-                        <div className="p-16">
-                          <h1>Page not found</h1>
-                          <Link to="/">Return home</Link>
-                        </div>
-                      }
-                    />
-                  </Routes>
-                </Suspense>
-              </main>
-
-              <PwaInstall />
-              {/* Support Chat */}
-              <SupportChat
-                user={user}
-                messages={messages}
-                unreadCount={unreadChatCount}
-                onOpen={() => {
-                  if (user?.id) {
-                    void markUserChatRead(user.id).catch(() => {});
-                    refreshLiveChat(user);
+            <StorefrontSurface>
+              <SeoMetaManager />
+              <div
+                className={`min-h-screen flex flex-col bg-background selection:bg-white selection:text-black ${theme === "light" ? "theme-light" : "theme-dark"}`}
+              >
+                <Header
+                  user={user}
+                  theme={theme}
+                  onThemeToggle={() =>
+                    setTheme((current) =>
+                      current === "dark" ? "light" : "dark",
+                    )
                   }
-                }}
-                onSendMessage={(t, sender: "user" | "admin" = "user") =>
-                  addMessage(t, sender)
-                }
-              />
-
-              {/* Login Modal */}
-              {showLogin && (
-                <div className="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/95 backdrop-blur-2xl">
-                  <div className="w-full max-w-sm bg-surface border border-white/10 rounded-[48px] p-12 text-center space-y-10 animate-in zoom-in-95 duration-500">
-                    <div className="space-y-4">
-                      <Zap className="w-12 h-12 text-white mx-auto animate-pulse" />
-                      <BrandIdentity />
-                      <h2 className="text-3xl font-medium uppercase tracking-tighter italic">
-                        Join Maysa.
-                      </h2>
-                      <p className="text-[10px] text-muted font-normal tracking-[0.3em] uppercase">
-                        Access your Maysa profile, orders, and support.
-                      </p>
-                    </div>
-
-                    <button
-                      onClick={login}
-                      className="w-full bg-white text-black py-5 rounded-full font-medium text-[10px] tracking-[0.2em] uppercase flex items-center justify-center gap-4 hover:scale-105 transition-all shadow-2xl"
-                    >
-                      <BrandIdentity />
-                      Continue With Maysa Account
-                    </button>
-
-                    <button
-                      onClick={() => setShowLogin(false)}
-                      className="text-[9px] text-muted font-medium tracking-widest uppercase hover:text-white"
-                    >
-                      Browse as Guest
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {showSummerOffer && (
-                <div
-                  className="fixed inset-0 z-[220] flex items-center justify-center p-6 bg-black/85 backdrop-blur-xl"
-                  onClick={() => setShowSummerOffer(false)}
-                >
+                />
+                {authError && (
                   <div
-                    className="relative w-full max-w-md bg-[#101012] border border-white/20 rounded-[32px] p-8 text-center space-y-6 shadow-2xl"
-                    onClick={(event) => event.stopPropagation()}
+                    role="alert"
+                    className="bg-amber-950 p-4 text-center text-sm"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setShowSummerOffer(false)}
-                      className="absolute right-6 top-6 text-slate-400 hover:text-white"
-                      aria-label="Close summer offer"
-                    >
-                      <X className="w-5 h-5" />
-                    </button>
-                    <Gift className="w-11 h-11 text-white mx-auto" />
-                    <div className="space-y-3">
-                      <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-white">
-                        Summer Special
-                      </span>
-                      <h3 className="text-2xl font-medium uppercase font-serif text-white">
-                        Waterproof Beach Cosmetic Bags
-                      </h3>
-                      <p className="text-sm text-slate-300 leading-relaxed">
-                        Summer waterproof beach makeup bags with 30% discount.
-                      </p>
-                    </div>
-                    <Link
-                      to="/summer-offer"
-                      onClick={() => setShowSummerOffer(false)}
-                      className="block w-full bg-white text-black rounded-full py-4 text-[10px] font-medium uppercase tracking-widest"
-                    >
-                      View Offer
-                    </Link>
+                    {authError}
                   </div>
-                </div>
-              )}
+                )}
+                <main className="flex-grow">
+                  <Suspense fallback={<p className="p-10">Loading?</p>}>
+                    <Routes>
+                      <Route path="/" element={<Landing />} />
+                      <Route path="/shop" element={<Shop />} />
+                      <Route path="/summer-offer" element={<SummerOffer />} />
+                      <Route path="/checkout" element={<Checkout />} />
+                      <Route path="/affiliate" element={<AffiliatePortal />} />
+                      <Route path="/portal/*" element={<UserPortal />} />
+                      <Route
+                        path="/about"
+                        element={
+                          <ManagedPage slug="about" fallback={<About />} />
+                        }
+                      />
+                      <Route path="/about-us" element={<About />} />
+                      <Route path="/news" element={<News />} />
+                      <Route path="/seo" element={<SeoGuide />} />
+                      <Route
+                        path="/maysa-cosmetic-seo-guide"
+                        element={<SeoGuide />}
+                      />
+                      <Route
+                        path="/maysacosmetic-uk-maysa-velvet-makeup-bags"
+                        element={<News />}
+                      />
+                      <Route path="/open-house-makeup-bag" element={<News />} />
+                      <Route
+                        path="/international-shipping-maysa"
+                        element={<News />}
+                      />
+                      <Route path="/mirror-cosmetic-bags" element={<News />} />
+                      <Route
+                        path="/terms-and-conditions"
+                        element={
+                          <ManagedPage
+                            slug={window.location.pathname.slice(1)}
+                            fallback={<Policies />}
+                          />
+                        }
+                      />
+                      <Route path="/return-policy" element={<Policies />} />
+                      <Route path="/products/:slug" element={<Shop />} />
+                      <Route path="/news/:slug" element={<News />} />
+                      <Route
+                        path="/privacy-policy"
+                        element={<ManagedPage slug="privacy-policy" />}
+                      />
+                      <Route
+                        path="*"
+                        element={
+                          <div className="p-16">
+                            <h1>Page not found</h1>
+                            <Link to="/">Return home</Link>
+                          </div>
+                        }
+                      />
+                    </Routes>
+                  </Suspense>
+                </main>
 
-              <ManagedPage
-                slug="footer"
-                fallback={
-                  <footer className="bg-black py-20 px-8 mt-20 border-t border-white/5 relative z-10">
-                    <div className="container mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-10 items-start">
-                      <div className="xl:col-span-3 space-y-4">
-                        <Link
-                          to="/"
-                          className="flex items-center gap-2 max-w-max active:scale-95 transition-transform"
-                        >
-                          <BrandIdentity />
-                        </Link>
-                        <p className="text-[10px] uppercase text-slate-400 leading-relaxed tracking-wider max-w-sm">
-                          Maysa Cosmetic creates original premium cosmetic bag
-                          designs, combining modern elegance, purposeful
-                          organization, and travel-ready function.
-                        </p>
-                        <p className="font-serif text-[11px] text-zinc-500 italic max-w-sm">
-                          Designed by our creative team and produced with
-                          specialist OEM and ODM manufacturing partners.
+                <PwaInstall />
+                {/* Support Chat */}
+                <SupportChat
+                  user={user}
+                  messages={messages}
+                  unreadCount={unreadChatCount}
+                  onOpen={() => {
+                    if (user?.id) {
+                      void markUserChatRead(user.id).catch(() => {});
+                      refreshLiveChat(user);
+                    }
+                  }}
+                  onSendMessage={(t, sender: "user" | "admin" = "user") =>
+                    addMessage(t, sender)
+                  }
+                />
+
+                {/* Login Modal */}
+                {showLogin && (
+                  <div className="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/95 backdrop-blur-2xl">
+                    <div className="w-full max-w-sm bg-surface border border-white/10 rounded-[48px] p-12 text-center space-y-10 animate-in zoom-in-95 duration-500">
+                      <div className="space-y-4">
+                        <Zap className="w-12 h-12 text-white mx-auto animate-pulse" />
+                        <BrandIdentity />
+                        <h2 className="text-3xl font-medium uppercase tracking-tighter italic">
+                          Join Maysa.
+                        </h2>
+                        <p className="text-[10px] text-muted font-normal tracking-[0.3em] uppercase">
+                          Access your Maysa profile, orders, and support.
                         </p>
                       </div>
 
-                      <div className="xl:col-span-3 space-y-4">
-                        <h4 className="text-[10px] font-medium uppercase tracking-widest text-[#7A7A80]">
-                          Company
-                        </h4>
-                        <div className="flex flex-col gap-2.5 text-[10.5px] font-normal text-slate-400 uppercase tracking-wide">
+                      <button
+                        onClick={login}
+                        className="w-full bg-white text-black py-5 rounded-full font-medium text-[10px] tracking-[0.2em] uppercase flex items-center justify-center gap-4 hover:scale-105 transition-all shadow-2xl"
+                      >
+                        <BrandIdentity />
+                        Continue With Maysa Account
+                      </button>
+
+                      <button
+                        onClick={() => setShowLogin(false)}
+                        className="text-[9px] text-muted font-medium tracking-widest uppercase hover:text-white"
+                      >
+                        Browse as Guest
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {showSummerOffer && (
+                  <div
+                    className="fixed inset-0 z-[220] flex items-center justify-center p-6 bg-black/85 backdrop-blur-xl"
+                    onClick={() => setShowSummerOffer(false)}
+                  >
+                    <div
+                      className="relative w-full max-w-md bg-[#101012] border border-white/20 rounded-[32px] p-8 text-center space-y-6 shadow-2xl"
+                      onClick={(event) => event.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setShowSummerOffer(false)}
+                        className="absolute right-6 top-6 text-slate-400 hover:text-white"
+                        aria-label="Close summer offer"
+                      >
+                        <X className="w-5 h-5" />
+                      </button>
+                      <Gift className="w-11 h-11 text-white mx-auto" />
+                      <div className="space-y-3">
+                        <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-white">
+                          Summer Special
+                        </span>
+                        <h3 className="text-2xl font-medium uppercase font-serif text-white">
+                          Waterproof Beach Cosmetic Bags
+                        </h3>
+                        <p className="text-sm text-slate-300 leading-relaxed">
+                          Summer waterproof beach makeup bags with 30% discount.
+                        </p>
+                      </div>
+                      <Link
+                        to="/summer-offer"
+                        onClick={() => setShowSummerOffer(false)}
+                        className="block w-full bg-white text-black rounded-full py-4 text-[10px] font-medium uppercase tracking-widest"
+                      >
+                        View Offer
+                      </Link>
+                    </div>
+                  </div>
+                )}
+
+                <ManagedPage
+                  slug="footer"
+                  fallback={
+                    <footer className="bg-black py-20 px-8 mt-20 border-t border-white/5 relative z-10">
+                      <div className="container mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-10 items-start">
+                        <div className="xl:col-span-3 space-y-4">
+                          <Link
+                            to="/"
+                            className="flex items-center gap-2 max-w-max active:scale-95 transition-transform"
+                          >
+                            <BrandIdentity />
+                          </Link>
+                          <p className="text-[10px] uppercase text-slate-400 leading-relaxed tracking-wider max-w-sm">
+                            Maysa Cosmetic creates original premium cosmetic bag
+                            designs, combining modern elegance, purposeful
+                            organization, and travel-ready function.
+                          </p>
+                          <p className="font-serif text-[11px] text-zinc-500 italic max-w-sm">
+                            Designed by our creative team and produced with
+                            specialist OEM and ODM manufacturing partners.
+                          </p>
+                        </div>
+
+                        <div className="xl:col-span-3 space-y-4">
+                          <h4 className="text-[10px] font-medium uppercase tracking-widest text-[#7A7A80]">
+                            Company
+                          </h4>
+                          <div className="flex flex-col gap-2.5 text-[10.5px] font-normal text-slate-400 uppercase tracking-wide">
+                            <Link
+                              to="/about"
+                              className="hover:text-white transition-colors"
+                            >
+                              About Us
+                            </Link>
+                            <Link
+                              to="/about#our-story"
+                              className="hover:text-white transition-colors"
+                            >
+                              Our Story
+                            </Link>
+                            <Link
+                              to="/about#mission-vision"
+                              className="hover:text-white transition-colors"
+                            >
+                              Mission & Vision
+                            </Link>
+                            <Link
+                              to="/about#manufacturing"
+                              className="hover:text-white transition-colors"
+                            >
+                              Manufacturing
+                            </Link>
+                            <Link
+                              to="/about#partnership"
+                              className="hover:text-white transition-colors"
+                            >
+                              Business Partnership
+                            </Link>
+                            <Link
+                              to="/about#careers"
+                              className="hover:text-white transition-colors"
+                            >
+                              Careers
+                            </Link>
+                            <Link
+                              to="/about#contact"
+                              className="hover:text-white transition-colors"
+                            >
+                              Contact
+                            </Link>
+                          </div>
+                        </div>
+
+                        <div className="xl:col-span-3 rounded-[24px] border border-white/10 bg-white/[0.03] p-6">
+                          <p className="font-serif text-xl leading-snug text-white">
+                            Want to know more about Maysa Cosmetic?
+                          </p>
                           <Link
                             to="/about"
-                            className="hover:text-white transition-colors"
+                            className="mt-5 inline-flex items-center gap-2 text-xs text-white hover:gap-3 transition-all"
                           >
-                            About Us
-                          </Link>
-                          <Link
-                            to="/about#our-story"
-                            className="hover:text-white transition-colors"
-                          >
-                            Our Story
-                          </Link>
-                          <Link
-                            to="/about#mission-vision"
-                            className="hover:text-white transition-colors"
-                          >
-                            Mission & Vision
-                          </Link>
-                          <Link
-                            to="/about#manufacturing"
-                            className="hover:text-white transition-colors"
-                          >
-                            Manufacturing
-                          </Link>
-                          <Link
-                            to="/about#partnership"
-                            className="hover:text-white transition-colors"
-                          >
-                            Business Partnership
-                          </Link>
-                          <Link
-                            to="/about#careers"
-                            className="hover:text-white transition-colors"
-                          >
-                            Careers
-                          </Link>
-                          <Link
-                            to="/about#contact"
-                            className="hover:text-white transition-colors"
-                          >
-                            Contact
+                            Learn More <ArrowRight className="h-4 w-4" />
                           </Link>
                         </div>
-                      </div>
 
-                      <div className="xl:col-span-3 rounded-[24px] border border-white/10 bg-white/[0.03] p-6">
-                        <p className="font-serif text-xl leading-snug text-white">
-                          Want to know more about Maysa Cosmetic?
-                        </p>
-                        <Link
-                          to="/about"
-                          className="mt-5 inline-flex items-center gap-2 text-xs text-white hover:gap-3 transition-all"
-                        >
-                          Learn More <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      </div>
-
-                      <div className="xl:col-span-3 space-y-4">
-                        <h4 className="text-[10px] font-medium uppercase tracking-widest text-[#7A7A80]">
-                          Registered Hub
-                        </h4>
-                        <p className="text-[9.5px] text-slate-400 uppercase tracking-wider leading-relaxed">
-                          Maysa Cosmetic Ltd
-                          <br />
-                          86-90 Paul Street
-                          <br />
-                          London, England
-                          <br />
-                          EC2A 4NE
-                          <br />
-                          Company number{" "}
-                          <a
-                            href="https://find-and-update.company-information.service.gov.uk/company/16595155"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-white underline underline-offset-4"
-                          >
-                            16595155
-                          </a>
-                        </p>
-                        <div className="flex items-center gap-2 pt-1">
-                          {socialLinks.map((item) => (
+                        <div className="xl:col-span-3 space-y-4">
+                          <h4 className="text-[10px] font-medium uppercase tracking-widest text-[#7A7A80]">
+                            Registered Hub
+                          </h4>
+                          <p className="text-[9.5px] text-slate-400 uppercase tracking-wider leading-relaxed">
+                            Maysa Cosmetic Ltd
+                            <br />
+                            86-90 Paul Street
+                            <br />
+                            London, England
+                            <br />
+                            EC2A 4NE
+                            <br />
+                            Company number{" "}
                             <a
-                              key={item.label}
-                              href={item.href}
+                              href="https://find-and-update.company-information.service.gov.uk/company/16595155"
                               target="_blank"
                               rel="noreferrer"
-                              aria-label={item.label}
-                              title={item.label}
-                              className="w-9 h-9 rounded-full border border-white/10 bg-white/[0.03] text-slate-300 hover:text-white hover:border-white/30 transition-colors flex items-center justify-center"
+                              className="text-white underline underline-offset-4"
                             >
-                              <item.icon className="w-4 h-4" />
+                              16595155
                             </a>
-                          ))}
+                          </p>
+                          <div className="flex items-center gap-2 pt-1">
+                            {socialLinks.map((item) => (
+                              <a
+                                key={item.label}
+                                href={item.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={item.label}
+                                title={item.label}
+                                className="w-9 h-9 rounded-full border border-white/10 bg-white/[0.03] text-slate-300 hover:text-white hover:border-white/30 transition-colors flex items-center justify-center"
+                              >
+                                <item.icon className="w-4 h-4" />
+                              </a>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="border-t border-white/5 mt-16 pt-8 text-center text-[9px] uppercase tracking-[0.3em] text-slate-600 flex flex-col sm:flex-row justify-between items-center max-w-7xl mx-auto gap-4">
-                      <p>
-                        © 2026 MAYSA COSMETIC LTD. ALL SECURED RIGHTS RESERVED.
-                      </p>
-                      <p className="font-mono">UK REGISTERED COMPANY</p>
-                    </div>
-                  </footer>
-                }
-              />
-            </div>
+                      <div className="border-t border-white/5 mt-16 pt-8 text-center text-[9px] uppercase tracking-[0.3em] text-slate-600 flex flex-col sm:flex-row justify-between items-center max-w-7xl mx-auto gap-4">
+                        <p>
+                          © 2026 MAYSA COSMETIC LTD. ALL SECURED RIGHTS
+                          RESERVED.
+                        </p>
+                        <p className="font-mono">UK REGISTERED COMPANY</p>
+                      </div>
+                    </footer>
+                  }
+                />
+              </div>
+            </StorefrontSurface>
           </HostnameRoutes>
         </Router>
       </SiteProvider>
