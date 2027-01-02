@@ -119,10 +119,10 @@ export function email(value: unknown): string {
 }
 export function password(value: unknown): string {
   const p = typeof value === "string" ? value : "";
-  if (p.length < 12 || new TextEncoder().encode(p).length > 72)
+  if (p.length < 8 || new TextEncoder().encode(p).length > 72)
     fail(
       422,
-      "Password must be at least 12 characters and at most 72 UTF-8 bytes.",
+      "Password must be at least 8 characters and at most 72 UTF-8 bytes.",
     );
   return p;
 }

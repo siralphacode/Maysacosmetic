@@ -14,7 +14,7 @@ Preview uses `wrangler.preview*.jsonc`, separate database `maysacosmetic-preview
 
 ### Owner login configured in Cloudflare
 
-Open the existing **maysacosmetic** Worker → **Settings → Variables and Secrets**. Add `ADMIN_EMAIL` (Text, your own valid email) and `ADMIN_PASSWORD` (**Secret**, a unique password of at least 12 characters and at most 72 UTF-8 bytes). Save/deploy the configuration. Never put the password in public variables, GitHub source, frontend `VITE_*` variables, logs or chat.
+Open the existing **maysacosmetic** Worker → **Settings → Variables and Secrets**. Add `ADMIN_EMAIL` (Text, your own valid email) and `ADMIN_PASSWORD` (**Secret**, a unique password of at least 8 characters and at most 72 UTF-8 bytes). Save/deploy the configuration. Never put the password in public variables, GitHub source, frontend `VITE_*` variables, logs or chat.
 
 Visit **https://ad.maysacosmetic.uk/** and enter that email and password. The email is the login identifier; there is no separate username. After the normal rate limits and Turnstile check, the first successful configured login creates or updates only that email's administrator record in D1, with the `administrator` role and full existing application permissions. Only a bcrypt hash is stored in D1. Other administrator and customer accounts are preserved.
 

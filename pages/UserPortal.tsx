@@ -1,3 +1,4 @@
+import PasswordField from "../components/PasswordField";
 import BrandIdentity from "../components/BrandIdentity";
 import React, { useState, useContext, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
@@ -95,7 +96,6 @@ const UserPortal: React.FC = () => {
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   // Register states
-  const [regUsername, setRegUsername] = useState("");
   const [regEmail, setRegEmail] = useState("");
   const [regPassword, setRegPassword] = useState("");
   const [regConfirmPassword, setRegConfirmPassword] = useState("");
@@ -157,8 +157,8 @@ const UserPortal: React.FC = () => {
       setFormError("Please fill in all fields.");
       return;
     }
-    if (loginPassword.length < 12) {
-      setFormError("Password must be at least 12 characters.");
+    if (loginPassword.length < 8) {
+      setFormError("Password must be at least 8 characters.");
       return;
     }
     if (surface() !== "auth") {
@@ -185,18 +185,12 @@ const UserPortal: React.FC = () => {
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
-    if (
-      !regUsername ||
-      !regEmail ||
-      !regPassword ||
-      !regFirstName ||
-      !regLastName
-    ) {
+    if (!regEmail || !regPassword || !regFirstName || !regLastName) {
       setFormError("Please complete all required fields.");
       return;
     }
-    if (regUsername.trim().length < 3) {
-      setFormError("Username must be at least 3 characters.");
+    if (regPassword.length < 8) {
+      setFormError("Password must be at least 8 characters.");
       return;
     }
     if (regPassword !== regConfirmPassword) {
@@ -213,7 +207,6 @@ const UserPortal: React.FC = () => {
     }
     try {
       const result = await registerUser({
-        username: regUsername,
         name: `${regFirstName} ${regLastName}`,
         email: regEmail,
         password: regPassword,
@@ -257,8 +250,8 @@ const UserPortal: React.FC = () => {
       setResetMessage("New password and confirmation do not match.");
       return;
     }
-    if (resetPassword.length < 12) {
-      setResetMessage("Password must be at least 12 characters.");
+    if (resetPassword.length < 8) {
+      setResetMessage("Password must be at least 8 characters.");
       return;
     }
     let result;
@@ -559,8 +552,7 @@ const UserPortal: React.FC = () => {
                               />
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                              <input
-                                type="password"
+                              <PasswordField
                                 name="new-password"
                                 autoComplete="new-password"
                                 value={resetPassword}
@@ -569,9 +561,9 @@ const UserPortal: React.FC = () => {
                                 }
                                 placeholder="New password"
                                 className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-5 py-4 text-xs font-mono text-white focus:border-white outline-none"
+                                minLength={8}
                               />
-                              <input
-                                type="password"
+                              <PasswordField
                                 name="new-password-confirmation"
                                 autoComplete="new-password"
                                 value={resetConfirmPassword}
@@ -580,6 +572,7 @@ const UserPortal: React.FC = () => {
                                 }
                                 placeholder="Confirm new password"
                                 className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-5 py-4 text-xs font-mono text-white focus:border-white outline-none"
+                                minLength={8}
                               />
                             </div>
                             {resetMessage && (
@@ -670,15 +663,13 @@ const UserPortal: React.FC = () => {
                             >
                               <div className="space-y-2">
                                 <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
-                                  {"Username or Email Address *"}
+                                  {"Email Address *"}
                                 </label>
                                 <div className="relative">
                                   <span className="absolute inset-y-0 left-5 flex items-center text-slate-400">
                                     <UserIcon className="w-4 h-4" />
                                   </span>
                                   <input
-                                    type="text"
-                                    name="username"
                                     autoComplete="username"
                                     required
                                     value={loginEmail}
@@ -687,6 +678,8 @@ const UserPortal: React.FC = () => {
                                     }
                                     placeholder={""}
                                     className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl pl-12 pr-5 py-4 text-xs font-normal tracking-wider focus:border-white outline-none transition-all text-white"
+                                    type="email"
+                                    name="email"
                                   />
                                 </div>
                               </div>
@@ -758,26 +751,8 @@ const UserPortal: React.FC = () => {
                               className="space-y-4"
                               autoComplete="on"
                             >
-                              <div className="space-y-1.5">
-                                <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
-                                  Username *
-                                </label>
-                                <input
-                                  type="text"
-                                  name="username"
-                                  autoComplete="username"
-                                  required
-                                  value={regUsername}
-                                  onChange={(e) =>
-                                    setRegUsername(e.target.value)
-                                  }
-                                  placeholder=""
-                                  className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-5 py-3.5 text-xs font-normal focus:border-white outline-none text-white"
-                                />
-                              </div>
-
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div className="space-y-1.5">
+                              <div className="grid grid-cols-2 gap-3">
+                                <div className="min-w-0 space-y-1.5">
                                   <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
                                     {"First Name *"}
                                   </label>
@@ -791,10 +766,10 @@ const UserPortal: React.FC = () => {
                                       setRegFirstName(e.target.value)
                                     }
                                     placeholder={""}
-                                    className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-5 py-3.5 text-xs font-normal focus:border-white outline-none text-white"
+                                    className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-3 py-3.5 text-xs font-normal focus:border-white outline-none text-white"
                                   />
                                 </div>
-                                <div className="space-y-1.5">
+                                <div className="min-w-0 space-y-1.5">
                                   <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
                                     {"Last Name *"}
                                   </label>
@@ -808,7 +783,7 @@ const UserPortal: React.FC = () => {
                                       setRegLastName(e.target.value)
                                     }
                                     placeholder={""}
-                                    className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-5 py-3.5 text-xs font-normal focus:border-white outline-none text-white"
+                                    className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-3 py-3.5 text-xs font-normal focus:border-white outline-none text-white"
                                   />
                                 </div>
                               </div>
@@ -841,8 +816,7 @@ const UserPortal: React.FC = () => {
                                   <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
                                     {"Create Password *"}
                                   </label>
-                                  <input
-                                    type="password"
+                                  <PasswordField
                                     name="new-password"
                                     autoComplete="new-password"
                                     required
@@ -852,14 +826,14 @@ const UserPortal: React.FC = () => {
                                     }
                                     placeholder=""
                                     className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-5 py-3.5 text-xs font-normal tracking-wider focus:border-white outline-none text-white font-mono"
+                                    minLength={8}
                                   />
                                 </div>
                                 <div className="space-y-1.5">
                                   <label className="text-[9.5px] uppercase tracking-widest font-medium text-[#8A8A90] block">
                                     {"Confirm Password *"}
                                   </label>
-                                  <input
-                                    type="password"
+                                  <PasswordField
                                     name="new-password-confirmation"
                                     autoComplete="new-password"
                                     required
@@ -869,6 +843,7 @@ const UserPortal: React.FC = () => {
                                     }
                                     placeholder=""
                                     className="w-full bg-[#0E0E10] border border-white/10 rounded-2xl px-5 py-3.5 text-xs font-normal tracking-wider focus:border-white outline-none text-white font-mono"
+                                    minLength={8}
                                   />
                                 </div>
                               </div>
@@ -1174,6 +1149,7 @@ const UserPortal: React.FC = () => {
                             <div className="md:col-span-6 space-y-3">
                               <span className="text-[10px] bg-white/5 text-slate-400 px-3 py-1 rounded-full border border-white/10 font-mono">
                                 ID: {order.id} // {order.date}
+                                // {order.date}
                                 // {order.date}
                               </span>
 

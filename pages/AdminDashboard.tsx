@@ -15,6 +15,7 @@ import { getAdministrator, loginAdmin, logoutAdmin } from "../lib/adminApi";
 import Turnstile from "../components/Turnstile";
 import ProductImages from "../components/ProductImages";
 import BrandIdentity from "../components/BrandIdentity";
+import PasswordField from "../components/PasswordField";
 import {
   Editor,
   Table,
@@ -193,9 +194,9 @@ export default function AdminDashboard() {
           </label>
           <label className="block text-xs">
             Password
-            <input
+            <PasswordField
               autoComplete="current-password"
-              type="password"
+              minLength={8}
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}

@@ -16,6 +16,7 @@ test("product edit renders current catalog photos, bulk upload and per-photo con
     for (const [name, sourcePath] of [
       ["ProductImages", "components/ProductImages.tsx"],
       ["AdminShared", "components/AdminShared.tsx"],
+      ["PasswordField", "components/PasswordField.tsx"],
       ["api", "lib/api.ts"],
       ["hostSurface", "lib/hostSurface.ts"],
     ]) {
@@ -29,6 +30,7 @@ test("product edit renders current catalog photos, bulk upload and per-photo con
       for (const [original, replacement] of [
         ["../lib/api", "./api.mjs"],
         ["./AdminShared", "./AdminShared.mjs"],
+        ["./PasswordField", "./PasswordField.mjs"],
         ["./hostSurface", "./hostSurface.mjs"],
       ])
         compiled = compiled.replaceAll(

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { formatMoney } from "../lib/api";
+import PasswordField from "./PasswordField";
 export const input =
   "w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white outline-none focus:border-amber-500";
 export const button =
@@ -157,6 +158,20 @@ export function Editor({
                     </option>
                   ))}
                 </select>
+              ) : field.type === "password" ? (
+                <PasswordField
+                  className={input + " mt-2"}
+                  value={data[field.key]}
+                  minLength={8}
+                  autoComplete={
+                    field.key === "currentPassword"
+                      ? "current-password"
+                      : "new-password"
+                  }
+                  onChange={(e) =>
+                    setData({ ...data, [field.key]: e.target.value })
+                  }
+                />
               ) : (
                 <input
                   className={input + " mt-2"}

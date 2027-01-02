@@ -9,9 +9,9 @@ if (!email || !/^\S+@\S+\.\S+$/.test(email))
 let password = "";
 for await (const chunk of process.stdin) password += chunk;
 password = password.replace(/[\r\n]+$/, "");
-if (password.length < 12 || Buffer.byteLength(password) > 72)
+if (password.length < 8 || Buffer.byteLength(password) > 72)
   throw new Error(
-    "Password must have at least 12 characters and at most 72 UTF-8 bytes.",
+    "Password must have at least 8 characters and at most 72 UTF-8 bytes.",
   );
 const hash = await bcrypt.hash(password, 12);
 password = "";

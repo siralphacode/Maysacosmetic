@@ -533,6 +533,11 @@ export function SettingsTools({ data, edit }: { data: any; edit: any }) {
               f("address", "textarea"),
               f("registrationNumber"),
               f("logo"),
+              f(
+                "logoMonochrome",
+                "checkbox",
+                "Monochrome logo: white on dark backgrounds",
+              ),
               f("favicon"),
               f("instagram"),
               f("linkedin"),

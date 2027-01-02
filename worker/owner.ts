@@ -15,7 +15,7 @@ export async function configuredOwner(
   const secret = c.env.ADMIN_PASSWORD;
   if (
     !secret ||
-    secret.length < 12 ||
+    secret.length < 8 ||
     new TextEncoder().encode(secret).length > 72 ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(configuredEmail)
   )

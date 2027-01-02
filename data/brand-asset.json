@@ -1,0 +1,9 @@
+{
+  "file": "public/assets/maysa-mark-transparent.png",
+  "source": "LOGO.png",
+  "method": "Built-in image_gen background-extraction edit",
+  "sha256": "bc9de352f8d84e97f5f3d7e80e7190bc670044a00ca08e051dee95ebe7feca86",
+  "alpha": "RGBA, genuine transparent background; original raster retained",
+  "display": "Clean black monogram rendered white on dark backgrounds with CSS; no backing plate. Monochrome appearance can be changed in site settings.",
+  "prompt": "Create a precise clean single-color cutout variant of the exact supplied MC monogram logo for a website. Retain the original M, slender left stem, open C and small circled R geometries and proportions. Convert the logo strokes to solid BLACK for this asset, with smooth crisp antialiasing, and make all background areas genuinely TRANSPARENT. The website will display these black strokes as white using CSS; therefore the asset must contain ONLY clean black logo strokes and no other pixels or design elements. Remove every part of the gray gradient rectangle and outer white canvas. No gray/white patches, speckles, grunge, texture, doubled outlines, shadow, backing plate, additional words, or decorations. Preserve the exact brand identity; do not reinterpret the letters. Full monogram uncropped with a small transparent margin."
+}

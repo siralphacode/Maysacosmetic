@@ -178,7 +178,6 @@ export async function loginUser(
   return refreshCustomer();
 }
 export async function registerUser(data: {
-  username: string;
   email: string;
   password: string;
   name: string;

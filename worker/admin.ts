@@ -597,6 +597,8 @@ export async function adminRoutes(c: Context): Promise<Response | null> {
         if (!site || typeof site !== "object")
           fail(422, "Invalid site settings.");
         for (const [k, v] of Object.entries(site)) {
+          if (k === "logoMonochrome" && typeof v !== "boolean")
+            fail(422, "Logo appearance must be a boolean.");
           if (typeof v === "string" && v.length > 10000)
             fail(422, "Site setting is too long.");
           if (

@@ -2,7 +2,9 @@ import React, { useContext, useEffect, useState } from "react";
 import { SiteContext } from "./ManagedContent";
 export default function BrandIdentity() {
   const { site } = useContext(SiteContext);
-  const source = site.logo || "/LOGO.png";
+  const source = site.logo || "/assets/maysa-mark-transparent.png";
+  const monochrome =
+    site.logoMonochrome ?? source.endsWith("/maysa-mark-transparent.png");
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [source]);
   return (
@@ -14,6 +16,7 @@ export default function BrandIdentity() {
           <img
             src={source}
             alt="MAYSA COSMETIC logo"
+            className={monochrome ? "brand-monochrome" : undefined}
             onError={() => setFailed(true)}
           />
         )}

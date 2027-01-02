@@ -301,7 +301,7 @@ export default function AccountTools() {
                     f(
                       "password",
                       "password",
-                      "New password, at least 12 characters",
+                      "New password, at least 8 characters",
                     ),
                   ],
                   {},

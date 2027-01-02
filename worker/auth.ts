@@ -281,9 +281,9 @@ export async function authRoutes(c: Context): Promise<Response | null> {
     const e = email(b.email),
       pass = password(b.password),
       name = text(b.name, "Name", 120),
-      username = text(b.username, "Username", 40).toLowerCase();
-    if (!/^[a-z0-9._-]{3,40}$/.test(username) || b.acceptTerms !== true)
-      fail(422, "Choose a valid username and accept the terms.");
+      username = e;
+    if (b.acceptTerms !== true)
+      fail(422, "Accept the terms to create your account.");
     if (
       await one(
         c,
@@ -292,7 +292,7 @@ export async function authRoutes(c: Context): Promise<Response | null> {
         username,
       )
     )
-      fail(409, "An account already uses that email or username.");
+      fail(409, "An account already uses that email address.");
     const uid = id(),
       now = timestamp();
     await sql(

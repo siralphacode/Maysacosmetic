@@ -529,7 +529,11 @@ export async function commerceRoutes(c: Context): Promise<Response | null> {
   if (p === "/api/branding" && m === "GET") {
     const site = await setting(c, "site", {});
     return json({
-      site: { logo: site.logo || "/LOGO.png", companyName: "MAYSA COSMETIC" },
+      site: {
+        logo: site.logo || "/assets/maysa-mark-transparent.png",
+        logoMonochrome: site.logoMonochrome ?? !site.logo,
+        companyName: "MAYSA COSMETIC",
+      },
     });
   }
   if (p === "/api/catalog" && m === "GET" && c.host === "store")
